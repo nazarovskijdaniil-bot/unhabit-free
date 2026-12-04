@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Quit bad habits and track your sober streak. Offline-first, no account required." />
+    <title>Bad Habit Break</title>
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bad Habit Break" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <style>
+      #splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 16px;
+        background: #0f172a; color: #f8fafc;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      #splash .logo {
+        width: 72px; height: 72px; border-radius: 20px; background: #6366f1;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 36px; font-weight: 800; color: white;
+      }
+      #splash .name { font-size: 18px; font-weight: 600; letter-spacing: 0.02em; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="splash">
+        <div class="logo">B</div>
+        <div class="name">Bad Habit Break</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
