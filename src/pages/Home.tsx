@@ -3,7 +3,7 @@ import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
 import { Link } from 'react-router-dom';
-import { Search, Clock } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { COLOR_MAP } from '../utils/colors';
 import { formatDuration, pad, formatCompact } from '../utils/format';
 import { habitSymbol, symbolTextClass } from '../utils/habitSymbol';
@@ -35,14 +35,17 @@ export function Home() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <h1 className="text-2xl font-bold">{t('My Habits')}</h1>
+        <div className="flex items-center gap-3">
+          <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('My Habits')}</h1>
+          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-brand-100/70 dark:bg-brand-400/10 text-brand-800 dark:text-brand-300">{active.length}</span>
+        </div>
       </div>
       <div className="flex gap-2 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
           <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input aria-label={t('Search habits')} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Search habits...')} className="w-full ps-9 pe-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+          <input aria-label={t('Search habits')} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Search habits...')} className="w-full ps-9 pe-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20" />
         </div>
-        <select aria-label={t('Sort habits')} value={sort} onChange={(e) => setSort(e.target.value as any)} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+        <select aria-label={t('Sort habits')} value={sort} onChange={(e) => setSort(e.target.value as any)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400">
           <option value="order">{t('Custom order')}</option>
           <option value="name">{t('Name')}</option>
           <option value="streak">{t('Streak')}</option>
@@ -50,9 +53,12 @@ export function Home() {
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-16 text-slate-500">
-          <Clock size={40} className="mx-auto mb-3 opacity-40" />
-          <p>{t('No habits yet. Create your first one.')}</p>
+        <div className="text-center py-16">
+          <img src="/brand-icon.png" alt="" className="w-20 h-20 mx-auto mb-4 rounded-2xl object-cover ring-1 ring-brand-400/25 opacity-90" />
+          <p className="text-slate-500 mb-4">{t('No habits yet. Create your first one.')}</p>
+          <Link to="/new" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-400 text-slate-950 font-semibold hover:bg-brand-300 transition">
+            {t('New Habit')}
+          </Link>
         </div>
       )}
 
@@ -69,13 +75,13 @@ export function Home() {
           const streakDays = streakMs / 86400000;
           const g = goalService.goalsFor(streakDays, h.goalDays);
           return (
-            <Link key={h.id} to={`/habit/${h.id}`} className="block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:shadow-md transition">
-              <div className="flex items-center gap-3 mb-3">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0 ${symbolTextClass(habitSymbol(h))}`} style={{ backgroundColor: c.bg }}>
+            <Link key={h.id} to={`/habit/${h.id}`} className="card-hover block rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-white font-bold shrink-0 ring-1 ring-black/5 dark:ring-white/10 ${symbolTextClass(habitSymbol(h))}`} style={{ backgroundColor: c.bg }}>
                   {habitSymbol(h)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold truncate">{h.name}</div>
+                  <div className="font-semibold tracking-tight truncate">{h.name}</div>
                   <div className="text-xs text-slate-500 truncate">{h.description || '—'}</div>
                 </div>
                 <div className="relative w-9 h-9 shrink-0">
@@ -89,13 +95,13 @@ export function Home() {
                 <div className="text-sm text-amber-600">{t('Has not yet started')}</div>
               ) : (
                 <>
-                  <div className="text-2xl font-bold tabular-nums" style={{ color: c.bg }}>
+                  <div className="text-2xl font-semibold tracking-tight tabular-nums" style={{ color: c.bg }}>
                     {d.years > 0 && `${d.years}y `}{d.days}d {pad(d.hours)}:{pad(d.minutes)}:{pad(d.seconds)}
                   </div>
-                  <div className="mt-2 flex items-center gap-3 text-xs text-slate-500">
+                  <div className="mt-3 flex items-center gap-3 text-xs text-slate-500">
                     <span>{t('Best {value}', { value: formatCompact(bestMs) })}</span>
                     <span>{t('Attempts {value}', { value: attempts })}</span>
-                    <span className="ms-auto">{Math.round(g.percent)}%</span>
+                    <span className="ms-auto font-medium text-slate-600 dark:text-slate-300">{Math.round(g.percent)}%</span>
                   </div>
                 </>
               )}

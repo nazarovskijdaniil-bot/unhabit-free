@@ -116,87 +116,87 @@ export function Settings() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <h1 className="text-2xl font-bold">{t('Settings')}</h1>
+      <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('Settings')}</h1>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold flex items-center gap-2"><Languages size={16} /> {t('Language')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title flex items-center gap-2"><Languages size={16} /> {t('Language')}</h2>
         <p className="text-xs text-slate-500">{t('Interface language')}</p>
-        <select aria-label={t('Interface language')} value={language} onChange={(e) => changeLanguage(e.target.value as LanguageCode)} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+        <select aria-label={t('Interface language')} value={language} onChange={(e) => changeLanguage(e.target.value as LanguageCode)} className="field">
           {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name} — {l.english}</option>)}
         </select>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold">{t('Theme')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title">{t('Theme')}</h2>
         <div className="flex gap-2 flex-wrap">
           {(['system', 'light', 'dark'] as const).map((th) => (
-            <button key={th} onClick={() => { setTheme(th); db.settings.update('app', { theme: th }); }} className={`px-4 py-2 rounded-xl text-sm font-medium ${theme === th ? 'bg-indigo-600 text-white' : 'border border-slate-200 dark:border-slate-700'}`}>
+            <button key={th} onClick={() => { setTheme(th); db.settings.update('app', { theme: th }); }} className={`px-4 py-2 rounded-xl text-sm font-medium transition ${theme === th ? 'bg-brand-400 text-slate-950' : 'btn-secondary py-2'}`}>
               {t(th === 'system' ? 'System' : th === 'light' ? 'Light' : 'Dark')}
             </button>
           ))}
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold flex items-center gap-2"><Smartphone size={16} /> {t('Install App')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title flex items-center gap-2"><Smartphone size={16} /> {t('Install App')}</h2>
         {installed ? (
           <p className="text-sm text-emerald-600">{t('App is installed and running in standalone mode.')}</p>
         ) : canInstall ? (
-          <button onClick={install} className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium">{t('Install Bad Habit Break')}</button>
+          <button onClick={install} className="btn-primary text-sm">{t('Install Bad Habit Break')}</button>
         ) : (
           <p className="text-sm text-slate-500">{t('Use your browser menu → “Add to Home Screen”. The app works offline after the first load.')}</p>
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold">{t('Optional Encryption (AES-256-GCM)')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title">{t('Optional Encryption (AES-256-GCM)')}</h2>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={useEnc} onChange={(e) => setUseEnc(e.target.checked)} />
           {t('Encrypt export with a password')}
         </label>
         {useEnc && (
-          <input aria-label={t('Password')} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+          <input aria-label={t('Password')} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} className="field" />
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold">{t('Transfer Code (HB1)')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title">{t('Transfer Code (HB1)')}</h2>
         <p className="text-xs text-slate-500">{t('A snapshot of your data that you can share through any messenger.')}</p>
-        <button onClick={generate} className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium">{t('Generate Code')}</button>
+        <button onClick={generate} className="btn-primary text-sm">{t('Generate Code')}</button>
         {genCode && (
           <div className="space-y-2">
-            <textarea aria-label={t('Transfer Code (HB1)')} readOnly value={genCode} rows={5} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono" />
+            <textarea aria-label={t('Transfer Code (HB1)')} readOnly value={genCode} rows={5} className="field text-xs font-mono bg-slate-50 dark:bg-slate-950" />
             <div className="flex gap-2">
-              <button onClick={copyCode} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm flex items-center gap-1">{copied ? <Check size={14} /> : <Copy size={14} />} {t('Copy')}</button>
-              <button onClick={shareCode} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">{t('Share')}</button>
+              <button onClick={copyCode} className="btn-secondary text-sm">{copied ? <Check size={14} /> : <Copy size={14} />} {t('Copy')}</button>
+              <button onClick={shareCode} className="btn-secondary text-sm">{t('Share')}</button>
             </div>
           </div>
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold">{t('Backup File (.hbt)')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title">{t('Backup File (.hbt)')}</h2>
         <div className="flex flex-wrap gap-2">
-          <button onClick={downloadFile} className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium flex items-center gap-1"><Download size={14} /> {t('Download Backup')}</button>
-          <label className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium inline-flex items-center gap-1 cursor-pointer">
+          <button onClick={downloadFile} className="btn-primary text-sm"><Download size={14} /> {t('Download Backup')}</button>
+          <label className="btn-secondary text-sm cursor-pointer">
             <Upload size={14} /> {t('Upload Backup')}
             <input type="file" accept=".hbt,.txt" className="hidden" onChange={uploadFile} />
           </label>
-          <button onClick={createSnapshot} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium flex items-center gap-1"><Save size={14} /> {t('Local Snapshot')}</button>
+          <button onClick={createSnapshot} className="btn-secondary text-sm"><Save size={14} /> {t('Local Snapshot')}</button>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold">{t('Import Data')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title">{t('Import Data')}</h2>
         <div className="flex gap-2">
-          <button onClick={() => setMode('merge')} className={`px-3 py-1.5 rounded-xl text-sm ${mode === 'merge' ? 'bg-indigo-600 text-white' : 'border border-slate-200 dark:border-slate-700'}`}>{t('Merge')}</button>
-          <button onClick={() => setMode('replace')} className={`px-3 py-1.5 rounded-xl text-sm ${mode === 'replace' ? 'bg-rose-600 text-white' : 'border border-slate-200 dark:border-slate-700'}`}>{t('Replace')}</button>
+          <button onClick={() => setMode('merge')} className={`px-3 py-1.5 rounded-xl text-sm font-medium transition ${mode === 'merge' ? 'bg-brand-400 text-slate-950' : 'btn-secondary py-1.5'}`}>{t('Merge')}</button>
+          <button onClick={() => setMode('replace')} className={`px-3 py-1.5 rounded-xl text-sm font-medium transition ${mode === 'replace' ? 'bg-rose-500 text-white' : 'btn-secondary py-1.5'}`}>{t('Replace')}</button>
         </div>
         <p className="text-xs text-slate-500">{t('Replace mode creates an automatic backup before overwriting your data. Merge mode skips records with the same ID.')}</p>
-        <textarea aria-label={t('Import Data')} value={importText} onChange={(e) => setImportText(e.target.value)} rows={4} placeholder={t('Paste transfer code here...')} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono" />
+        <textarea aria-label={t('Import Data')} value={importText} onChange={(e) => setImportText(e.target.value)} rows={4} placeholder={t('Paste transfer code here...')} className="field text-xs font-mono" />
         <div className="flex gap-2">
-          <button onClick={previewImport} className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-medium">{t('Preview')}</button>
-          <button onClick={doImport} disabled={!preview} className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium disabled:opacity-50">{t('Import')}</button>
+          <button onClick={previewImport} className="btn-secondary text-sm">{t('Preview')}</button>
+          <button onClick={doImport} disabled={!preview} className="btn-primary text-sm disabled:opacity-50">{t('Import')}</button>
         </div>
         {preview && (
           <div className="text-sm text-slate-600 dark:text-slate-300">
@@ -210,23 +210,23 @@ export function Settings() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <h2 className="font-semibold">{t('Local Snapshots')}</h2>
+      <section className="card p-4 space-y-3">
+        <h2 className="section-title">{t('Local Snapshots')}</h2>
         {backups.length === 0 && <p className="text-sm text-slate-500">{t('No snapshots yet.')}</p>}
         {backups.map((b) => (
           <div key={b.id} className="flex items-center justify-between gap-2 text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             <span className="text-slate-500">{formatDate(b.createdAt)} {b.note ? `· ${b.note}` : ''}</span>
             <div className="flex gap-1">
-              <button onClick={async () => { if (confirm(t('Restore this snapshot? Current data will be replaced.'))) { await backupService.restore(b.id); setMsg(t('Snapshot restored.')); } }} className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700" title={t('Restore')}><RotateCcw size={14} /></button>
-              <button onClick={() => backupService.remove(b.id)} className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-rose-600" title={t('Delete')}><Trash2 size={14} /></button>
+              <button onClick={async () => { if (confirm(t('Restore this snapshot? Current data will be replaced.'))) { await backupService.restore(b.id); setMsg(t('Snapshot restored.')); } }} className="btn-secondary p-1.5" title={t('Restore')}><RotateCcw size={14} /></button>
+              <button onClick={() => backupService.remove(b.id)} className="btn-secondary p-1.5 text-rose-600" title={t('Delete')}><Trash2 size={14} /></button>
             </div>
           </div>
         ))}
       </section>
 
-      {msg && <div className="text-sm text-indigo-600 dark:text-indigo-400">{msg}</div>}
+      {msg && <div className="text-sm text-brand-700 dark:text-brand-300">{msg}</div>}
 
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-sm text-slate-500">
+      <section className="card p-4 text-sm text-slate-500">
         <h2 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">{t('Database')}</h2>
         <div>{t('{habits} habits · {events} events · {notes} notes', { habits: habitCount, events: eventCount, notes: noteCount })}</div>
       </section>

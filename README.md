@@ -17,6 +17,7 @@ No backend, no account, no tracking. All data lives on your device in IndexedDB.
 - **Statistics**: current streak, best streak, average attempt, relapse count, total sober time, successful days, achieved goals and charts (streak duration per relapse, relapses per month).
 - **Archive / restore / delete** habits, search and sort the list.
 - **Themes**: system, light, dark.
+- **Minimal neon-lime design system** built around the “neon tree in a broken circle” brand mark: custom green-tinted neutrals, near-black dark surface, lime accent, soft ambient gradients and glows. Typography uses the bundled **Manrope Variable** for UI and **Unbounded Variable** for brand/headings, so the fonts also work offline.
 - **24 interface languages** with automatic browser-language detection, persistence and RTL support (Arabic, Persian, Hebrew). Every language lives in its own file under `src/i18n/translations/`.
 - **PWA**: installable, standalone, offline after first load, auto-updating service worker that never touches IndexedDB data.
 - **Transfer & backups** (see below).
@@ -28,6 +29,22 @@ The interface is available in 24 languages. Language is chosen in **Settings →
 English · Русский · Español · Português · Deutsch · Français · Italiano · Nederlands · Polski · Українська · Türkçe · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · 日本語 · 한국어 · 简体中文 · 繁體中文 · فارسی · עברית · Svenska · Română
 
 Each language is a separate file in `src/i18n/translations/<code>.ts`. Missing keys fall back to English, so adding a new language only requires a new file and one line in `translations/index.ts` and `languages.ts`.
+
+## Brand assets
+
+The source artwork “Неоновое дерево в разорванном круге.png” is processed into:
+
+- `public/pwa-192x192.png`, `public/pwa-512x512.png`
+- `public/pwa-maskable-512x512.png` (20% safe padding for Android adaptive icons)
+- `public/apple-touch-icon.png` (180×180)
+- `public/favicon-32x32.png`, `public/favicon-16x16.png`
+- `public/brand-icon.png` (in-app sidebar, splash and empty state)
+
+## Typography
+
+- **Manrope Variable** — UI, body text, numbers and controls. Bundled locally with Latin, Latin-ext, Cyrillic, Greek and Vietnamese subsets.
+- **Unbounded Variable** — brand wordmark and page titles. Bundled locally with Latin, Latin-ext and Cyrillic subsets.
+- Non-Latin scripts (Arabic, Hebrew, Devanagari, Thai, Japanese, Korean, Chinese) fall back to the platform’s native Noto/system fonts. Everything is served from `dist` and works offline.
 
 ## Tech stack
 

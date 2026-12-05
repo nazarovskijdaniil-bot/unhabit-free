@@ -80,35 +80,35 @@ export function HabitDetail() {
             {habitSymbol(habit)}
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{habit.name}</h1>
+            <h1 className="font-brand text-2xl font-semibold tracking-tight">{habit.name}</h1>
             {habit.description && <p className="text-sm text-slate-500">{habit.description}</p>}
           </div>
         </div>
         <div className="flex gap-2">
-          <Link to={`/habit/${id}/edit`} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1 text-sm"><Edit size={14} /> {t('Edit')}</Link>
-          <button onClick={() => { if (confirm(t('Archive this habit?'))) { habitService.archive(id!, true); nav('/'); } }} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1 text-sm"><Archive size={14} /> {t('Archive')}</button>
+          <Link to={`/habit/${id}/edit`} className="btn-secondary text-sm"><Edit size={14} /> {t('Edit')}</Link>
+          <button onClick={() => { if (confirm(t('Archive this habit?'))) { habitService.archive(id!, true); nav('/'); } }} className="btn-secondary text-sm"><Archive size={14} /> {t('Archive')}</button>
         </div>
       </div>
 
       {/* Timer card */}
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col items-center">
+      <div className="rounded-[2rem] border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/60 p-6 sm:p-8 flex flex-col items-center neon-glow">
         {future ? (
           <div className="text-amber-600 font-medium">{t('Has not yet started')}</div>
         ) : (
           <>
             <ProgressRing percent={percent} color={c.bg} size={220}>
               <div className="text-center">
-                <div className="text-3xl font-bold tabular-nums" style={{ color: c.bg }}>
-                  {d.years > 0 && <span>{d.years}<span className="text-base">y </span></span>}
-                  {d.days}<span className="text-base">d</span>
+                <div className="text-4xl font-semibold tracking-tight tabular-nums" style={{ color: c.bg }}>
+                  {d.years > 0 && <span>{d.years}<span className="text-base font-medium">y </span></span>}
+                  {d.days}<span className="text-base font-medium">d</span>
                 </div>
-                <div className="text-lg tabular-nums text-slate-600 dark:text-slate-300">
+                <div className="mt-1 text-lg font-medium tabular-nums text-slate-600 dark:text-slate-300">
                   {pad(d.hours)}:{pad(d.minutes)}:{pad(d.seconds)}
                 </div>
               </div>
             </ProgressRing>
-            <div className="mt-4 text-sm text-slate-500 text-center">
-              <div>{t('Next goal: {goal} · {percent}%', { goal: goalLabel, percent: Math.round(percent) })}</div>
+            <div className="mt-5 text-sm text-slate-500 text-center space-y-1">
+              <div className="font-medium text-slate-600 dark:text-slate-300">{t('Next goal: {goal} · {percent}%', { goal: goalLabel, percent: Math.round(percent) })}</div>
               {streakDays >= 1 && <div>{t('Reached: {count} days', { count: Math.floor(streakDays) })}</div>}
             </div>
           </>
@@ -127,15 +127,15 @@ export function HabitDetail() {
 
       {/* Actions */}
       <div className="flex gap-2 flex-wrap">
-        <button onClick={() => setShowRelapse(true)} className="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-medium flex items-center gap-1"><AlertTriangle size={16} /> {t('Relapse')}</button>
-        <Link to={`/habit/${id}/note`} className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-medium flex items-center gap-1"><Plus size={16} /> {t('Add Note')}</Link>
+        <button onClick={() => setShowRelapse(true)} className="px-4 py-2.5 rounded-xl bg-rose-500 text-white font-semibold shadow-sm hover:bg-rose-600 transition flex items-center gap-1"><AlertTriangle size={16} /> {t('Relapse')}</button>
+        <Link to={`/habit/${id}/note`} className="px-4 py-2.5 rounded-xl bg-brand-400 text-slate-950 font-semibold shadow-[0_0_24px_-12px_rgba(163,255,18,0.8)] hover:bg-brand-300 transition flex items-center gap-1"><Plus size={16} /> {t('Add Note')}</Link>
       </div>
 
       {/* History */}
       <div className="space-y-2">
         <h2 className="text-lg font-semibold">{t('History')}</h2>
         {[...events].sort((a, b) => b.timestamp - a.timestamp).map((e) => (
-          <div key={e.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 text-sm">
+          <div key={e.id} className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/50 p-3.5 text-sm">
             <div className="flex justify-between">
               <span className="font-medium">{typeLabel(e.type)}</span>
               <span className="text-slate-500">{formatDate(e.timestamp)}</span>
@@ -153,7 +153,7 @@ export function HabitDetail() {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold">{t('Notes')}</h2>
-          <Link to={`/habit/${id}/note`} className="text-sm text-indigo-600">{t('+ Add')}</Link>
+          <Link to={`/habit/${id}/note`} className="text-sm text-brand-600">{t('+ Add')}</Link>
         </div>
         {[...notes].sort((a, b) => b.date - a.date).map((n) => (
           <NoteRow key={n.id} note={n} />
@@ -179,9 +179,9 @@ export function HabitDetail() {
 
 function StatCard({ label, value }: { label: string; value: any }) {
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="text-lg font-bold">{value}</div>
+    <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/50 p-3.5">
+      <div className="text-[11px] uppercase tracking-wide text-slate-500">{label}</div>
+      <div className="text-lg font-semibold tracking-tight mt-0.5">{value}</div>
     </div>
   );
 }
@@ -201,16 +201,16 @@ function RelapseModal({ habitId, onClose }: { habitId: string; onClose: () => vo
   }
   return (
     <div className="fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 w-full max-w-md space-y-3" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-2xl rounded-2xl p-5 w-full max-w-md space-y-3" onClick={(e) => e.stopPropagation()}>
         <h3 className="text-lg font-semibold">{t('Register Relapse')}</h3>
         <form onSubmit={submit} className="space-y-3">
           <div>
             <label className="block text-sm mb-1">{t('Date & time')}</label>
-            <input aria-label={t('Relapse date')} type="datetime-local" value={dateStr} onChange={(e) => setDateStr(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            <input aria-label={t('Relapse date')} type="datetime-local" value={dateStr} onChange={(e) => setDateStr(e.target.value)} className="field" />
           </div>
           <div>
             <label className="block text-sm mb-1">{t('Reason')}</label>
-            <input aria-label={t('Relapse reason')} value={reason} onChange={(e) => setReason(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            <input aria-label={t('Relapse reason')} value={reason} onChange={(e) => setReason(e.target.value)} className="field" />
           </div>
           <div>
             <label className="block text-sm mb-1">{t('Mood: {mood}/5', { mood })}</label>
@@ -218,11 +218,11 @@ function RelapseModal({ habitId, onClose }: { habitId: string; onClose: () => vo
           </div>
           <div>
             <label className="block text-sm mb-1">{t('Comment')}</label>
-            <textarea aria-label={t('Relapse comment')} value={comment} onChange={(e) => setComment(e.target.value)} rows={2} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            <textarea aria-label={t('Relapse comment')} value={comment} onChange={(e) => setComment(e.target.value)} rows={2} className="field" />
           </div>
           <div className="flex gap-2">
             <button type="submit" className="px-4 py-2 rounded-xl bg-rose-600 text-white font-medium">{t('Confirm')}</button>
-            <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700">{t('Cancel')}</button>
+            <button type="button" onClick={onClose} className="btn-secondary">{t('Cancel')}</button>
           </div>
         </form>
       </div>
@@ -245,24 +245,24 @@ function NoteRow({ note }: { note: any }) {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 text-sm">
+    <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/50 p-3.5 text-sm">
       <div className="flex justify-between items-start gap-2">
         <div className="text-slate-500 text-xs mb-1">{formatDate(note.date)} {note.mood ? `· ${t('Mood: {mood}/5', { mood: note.mood })}` : ''}</div>
         <div className="flex gap-1">
-          {!editing && <button aria-label={t('Edit note')} onClick={() => setEditing(true)} className="p-1 text-slate-400 hover:text-indigo-600"><Edit size={14} /></button>}
+          {!editing && <button aria-label={t('Edit note')} onClick={() => setEditing(true)} className="p-1 text-slate-400 hover:text-brand-600"><Edit size={14} /></button>}
           <button aria-label={t('Delete note')} onClick={remove} className="p-1 text-slate-400 hover:text-rose-600"><Trash2 size={14} /></button>
         </div>
       </div>
       {editing ? (
         <div className="space-y-2 mt-1">
-          <textarea aria-label={t('Note content')} value={content} onChange={(e) => setContent(e.target.value)} rows={3} className="w-full px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+          <textarea aria-label={t('Note content')} value={content} onChange={(e) => setContent(e.target.value)} rows={3} className="field px-2 py-1" />
           <div className="flex items-center gap-2">
             <span className="text-xs">{t('Mood: {mood}/5', { mood })}</span>
             <input type="range" min={1} max={5} value={mood} onChange={(e) => setMood(Number(e.target.value))} />
           </div>
           <div className="flex gap-2">
-            <button onClick={save} className="px-2 py-1 rounded-lg bg-indigo-600 text-white flex items-center gap-1"><Save size={13} /> {t('Save')}</button>
-            <button onClick={() => setEditing(false)} className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center gap-1"><X size={13} /> {t('Cancel')}</button>
+            <button onClick={save} className="px-2 py-1 rounded-lg bg-brand-400 text-slate-950 flex items-center gap-1"><Save size={13} /> {t('Save')}</button>
+            <button onClick={() => setEditing(false)} className="btn-secondary px-2 py-1 text-xs"><X size={13} /> {t('Cancel')}</button>
           </div>
         </div>
       ) : (

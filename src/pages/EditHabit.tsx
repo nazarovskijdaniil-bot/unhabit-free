@@ -61,17 +61,17 @@ export function EditHabit() {
 
   return (
     <form onSubmit={submit} className="space-y-5 max-w-xl">
-      <h1 className="text-2xl font-bold">{t('Edit Habit')}</h1>
+      <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('Edit Habit')}</h1>
       <div>
-        <label className="block text-sm font-medium mb-1">{t('Name')}</label>
-        <input aria-label={t('Habit name')} value={name} onChange={(e) => setName(e.target.value)} required className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        <label className="label">{t('Name')}</label>
+        <input aria-label={t('Habit name')} value={name} onChange={(e) => setName(e.target.value)} required className="field" />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">{t('Description')}</label>
-        <textarea aria-label={t('Habit description')} value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        <label className="label">{t('Description')}</label>
+        <textarea aria-label={t('Habit description')} value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="field" />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">{t('Icon')}</label>
+        <label className="label">{t('Icon')}</label>
         <div className="flex items-center gap-3">
           <div className="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center text-2xl text-white" style={{ backgroundColor: COLOR_MAP[color].bg }}>
             <span aria-hidden="true">{preview}</span>
@@ -83,7 +83,7 @@ export function EditHabit() {
               onChange={(e) => setSymbol(e.target.value)}
               onBlur={() => setSymbol(normalizeSymbol(symbol))}
               maxLength={16}
-              className="w-full px-3 py-2 pe-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-lg"
+              className="field pe-9 text-lg"
               placeholder="🙂 🚬 ☕ 🎯"
             />
             {symbol && (
@@ -93,14 +93,14 @@ export function EditHabit() {
         </div>
         <div className="flex flex-wrap gap-1.5 mt-2">
           {QUICK_SYMBOLS.map((s) => (
-            <button type="button" key={s} onClick={() => { setSymbol(s); setIcon('heart'); }} className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg leading-none">
+            <button type="button" key={s} onClick={() => { setSymbol(s); setIcon('heart'); }} className="w-9 h-9 rounded-lg border border-slate-200/80 dark:border-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg leading-none transition">
               {s}
             </button>
           ))}
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">{t('Color')}</label>
+        <label className="label">{t('Color')}</label>
         <div className="flex flex-wrap gap-2">
           {COLOR_LIST.map((c) => (
             <button type="button" key={c} onClick={() => setColor(c)} className={`w-8 h-8 rounded-full border-2 ${color === c ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'}`} style={{ backgroundColor: COLOR_MAP[c].bg }} />
@@ -108,16 +108,16 @@ export function EditHabit() {
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">{t('Start date')}</label>
-        <input aria-label={t('Start date')} type="datetime-local" value={startStr} onChange={(e) => setStartStr(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        <label className="label">{t('Start date')}</label>
+        <input aria-label={t('Start date')} type="datetime-local" value={startStr} onChange={(e) => setStartStr(e.target.value)} className="field" />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">{t('Custom goal (days, optional)')}</label>
-        <input aria-label={t('Custom goal days')} type="number" value={goalDays} onChange={(e) => setGoalDays(e.target.value)} min={1} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        <label className="label">{t('Custom goal (days, optional)')}</label>
+        <input aria-label={t('Custom goal days')} type="number" value={goalDays} onChange={(e) => setGoalDays(e.target.value)} min={1} className="field" />
       </div>
       <div className="flex gap-2">
-        <button type="submit" className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700">{t('Save')}</button>
-        <button type="button" onClick={() => nav(-1)} className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">{t('Cancel')}</button>
+        <button type="submit" className="btn-primary">{t('Save')}</button>
+        <button type="button" onClick={() => nav(-1)} className="btn-secondary">{t('Cancel')}</button>
       </div>
     </form>
   );

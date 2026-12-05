@@ -34,8 +34,8 @@ export function Stats() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('Statistics')}</h1>
-      <select value={habit?.id ?? ''} onChange={(e) => setSelected(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+      <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('Statistics')}</h1>
+      <select value={habit?.id ?? ''} onChange={(e) => setSelected(e.target.value)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400">
         {habits.map((h) => <option key={h.id} value={h.id}>{habitSymbol(h)} {h.name}</option>)}
       </select>
 
@@ -51,20 +51,20 @@ export function Stats() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-        <h3 className="font-semibold mb-2">{t('Streak duration per relapse (days)')}</h3>
+      <div className="card p-4">
+        <h3 className="font-semibold tracking-tight mb-2">{t('Streak duration per relapse (days)')}</h3>
         <ResponsiveContainer width="100%" height={240}>
           <LineChart data={relapseData}>
             <XAxis dataKey="date" tick={{ fontSize: 10 }} />
             <YAxis />
             <Tooltip />
-            <Line type="monotone" dataKey="days" stroke="#6366f1" strokeWidth={2} />
+            <Line type="monotone" dataKey="days" stroke="#73bd00" strokeWidth={2.5} dot={{ r: 3 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-        <h3 className="font-semibold mb-2">{t('Relapses per month')}</h3>
+      <div className="card p-4">
+        <h3 className="font-semibold tracking-tight mb-2">{t('Relapses per month')}</h3>
         <ResponsiveContainer width="100%" height={240}>
           <BarChart data={barData}>
             <XAxis dataKey="month" tick={{ fontSize: 10 }} />
@@ -80,9 +80,9 @@ export function Stats() {
 
 function Card({ label, value }: { label: string; value: any }) {
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="text-lg font-bold">{value}</div>
+    <div className="card p-3.5">
+      <div className="text-[11px] uppercase tracking-wide text-slate-500">{label}</div>
+      <div className="text-lg font-semibold tracking-tight mt-0.5">{value}</div>
     </div>
   );
 }

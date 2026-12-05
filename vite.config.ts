@@ -9,13 +9,13 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'robots.txt'],
+      includeAssets: ['brand-icon.png', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png', 'robots.txt'],
       manifest: {
         name: 'Bad Habit Break',
         short_name: 'HabitBreak',
         description: 'Quit bad habits and track your sobriety.',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#070c08',
+        background_color: '#070c08',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
@@ -23,7 +23,7 @@ export default defineConfig({
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

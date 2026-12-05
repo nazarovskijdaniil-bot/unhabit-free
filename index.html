@@ -2,35 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Quit bad habits and track your sober streak. Offline-first, no account required." />
+    <meta name="description" content="Break bad habits and track your sober streak. Offline-first, no account required." />
     <title>Bad Habit Break</title>
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#070c08" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Bad Habit Break" />
-    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <style>
       #splash {
         position: fixed; inset: 0; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; gap: 16px;
-        background: #0f172a; color: #f8fafc;
+        align-items: center; justify-content: center; gap: 20px;
+        background: #070c08; color: #f4f8f0;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       #splash .logo {
-        width: 72px; height: 72px; border-radius: 20px; background: #6366f1;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 36px; font-weight: 800; color: white;
+        width: 104px; height: 104px; border-radius: 28px; object-fit: cover;
+        border: 1px solid rgba(163, 255, 18, 0.35);
+        box-shadow: 0 0 50px -10px rgba(163, 255, 18, 0.55);
       }
-      #splash .name { font-size: 18px; font-weight: 600; letter-spacing: 0.02em; }
+      #splash .name { font-size: 18px; font-weight: 650; letter-spacing: 0.01em; }
+      #splash .pulse {
+        width: 42px; height: 3px; border-radius: 999px;
+        background: linear-gradient(90deg, transparent, #a3ff12, transparent);
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%,100% { opacity: .35; transform: scaleX(.7); } 50% { opacity: 1; transform: scaleX(1); } }
     </style>
   </head>
   <body>
     <div id="root">
       <div id="splash">
-        <div class="logo">B</div>
+        <img class="logo" src="/brand-icon.png" alt="" />
         <div class="name">Bad Habit Break</div>
+        <div class="pulse"></div>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

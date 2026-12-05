@@ -22,22 +22,22 @@ export function AddNote() {
 
   return (
     <form onSubmit={submit} className="space-y-4 max-w-xl">
-      <h1 className="text-2xl font-bold">{t('Add Note')}</h1>
+      <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('Add Note')}</h1>
       <div>
-        <label className="block text-sm mb-1">{t('Date')}</label>
-        <input aria-label={t('Date')} type="datetime-local" value={dateStr} onChange={(e) => setDateStr(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        <label className="label">{t('Date')}</label>
+        <input aria-label={t('Date')} type="datetime-local" value={dateStr} onChange={(e) => setDateStr(e.target.value)} className="field" />
       </div>
       <div>
-        <label className="block text-sm mb-1">{t('Mood: {mood}/5', { mood })}</label>
+        <label className="label">{t('Mood: {mood}/5', { mood })}</label>
         <input type="range" min={1} max={5} value={mood} onChange={(e) => setMood(Number(e.target.value))} className="w-full" />
       </div>
       <div>
-        <label className="block text-sm mb-1">{t('Note')}</label>
-        <textarea aria-label={t('Note content')} value={content} onChange={(e) => setContent(e.target.value)} rows={4} required className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        <label className="label">{t('Note')}</label>
+        <textarea aria-label={t('Note content')} value={content} onChange={(e) => setContent(e.target.value)} rows={4} required className="field" />
       </div>
       <div className="flex gap-2">
-        <button type="submit" className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-medium">{t('Save')}</button>
-        <button type="button" onClick={() => nav(-1)} className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">{t('Cancel')}</button>
+        <button type="submit" className="btn-primary">{t('Save')}</button>
+        <button type="button" onClick={() => nav(-1)} className="btn-secondary">{t('Cancel')}</button>
       </div>
     </form>
   );
