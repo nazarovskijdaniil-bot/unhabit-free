@@ -7,6 +7,7 @@ import { COLOR_MAP } from '../utils/colors';
 import { formatDuration, pad, toLocalDateTimeInput, formatCompact } from '../utils/format';
 import { habitSymbol, symbolTextClass } from '../utils/habitSymbol';
 import { ProgressRing } from '../components/ProgressRing';
+import { HabitTimer } from '../components/HabitTimer';
 import { goalService } from '../services/goalService';
 import { statisticsService } from '../services/statisticsService';
 import { Archive, Edit, Plus, AlertTriangle, Trash2, Save, X } from 'lucide-react';
@@ -97,15 +98,7 @@ export function HabitDetail() {
         ) : (
           <>
             <ProgressRing percent={percent} color={c.bg} size={220}>
-              <div className="text-center">
-                <div className="text-4xl font-semibold tracking-tight tabular-nums" style={{ color: c.bg }}>
-                  {d.years > 0 && <span>{d.years}<span className="text-base font-medium">y </span></span>}
-                  {d.days}<span className="text-base font-medium">d</span>
-                </div>
-                <div className="mt-1 text-lg font-medium tabular-nums text-slate-600 dark:text-slate-300">
-                  {pad(d.hours)}:{pad(d.minutes)}:{pad(d.seconds)}
-                </div>
-              </div>
+              <HabitTimer variant="detail" years={d.years} days={d.days} hours={d.hours} minutes={d.minutes} seconds={d.seconds} color={c.bg} soft={c.soft} percent={percent} />
             </ProgressRing>
             <div className="mt-5 text-sm text-slate-500 text-center space-y-1">
               <div className="font-medium text-slate-600 dark:text-slate-300">{t('Next goal: {goal} · {percent}%', { goal: goalLabel, percent: Math.round(percent) })}</div>

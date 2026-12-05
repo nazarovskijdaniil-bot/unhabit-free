@@ -16,6 +16,7 @@ import { Settings } from '../pages/Settings';
 
 export default function App() {
   useTheme();
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
   useEffect(() => {
     ensureSettings().then((s) => {
       // Zustand already hydrates the theme from localStorage when present.
@@ -25,7 +26,7 @@ export default function App() {
     });
   }, []);
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

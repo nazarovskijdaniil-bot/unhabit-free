@@ -5,8 +5,9 @@ import { db } from '../database/db';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { COLOR_MAP } from '../utils/colors';
-import { formatDuration, pad, formatCompact } from '../utils/format';
+import { formatDuration, formatCompact } from '../utils/format';
 import { habitSymbol, symbolTextClass } from '../utils/habitSymbol';
+import { HabitTimer } from '../components/HabitTimer';
 import { goalService } from '../services/goalService';
 
 export function Home() {
@@ -84,19 +85,13 @@ export function Home() {
                   <div className="font-semibold tracking-tight truncate">{h.name}</div>
                   <div className="text-xs text-slate-500 truncate">{h.description || '—'}</div>
                 </div>
-                <div className="relative w-9 h-9 shrink-0">
-                  <svg viewBox="0 0 36 36" className="w-9 h-9 -rotate-90">
-                    <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeWidth="3" className="text-slate-200 dark:text-slate-800" />
-                    <circle cx="18" cy="18" r="15" fill="none" stroke={c.bg} strokeWidth="3" strokeLinecap="round" strokeDasharray={2 * Math.PI * 15} strokeDashoffset={2 * Math.PI * 15 * (1 - g.percent / 100)} />
-                  </svg>
-                </div>
               </div>
               {future ? (
                 <div className="text-sm text-amber-600">{t('Has not yet started')}</div>
               ) : (
                 <>
-                  <div className="text-2xl font-semibold tracking-tight tabular-nums" style={{ color: c.bg }}>
-                    {d.years > 0 && `${d.years}y `}{d.days}d {pad(d.hours)}:{pad(d.minutes)}:{pad(d.seconds)}
+                  <div className="mt-1">
+                    <HabitTimer years={d.years} days={d.days} hours={d.hours} minutes={d.minutes} seconds={d.seconds} color={c.bg} soft={c.soft} percent={g.percent} />
                   </div>
                   <div className="mt-3 flex items-center gap-3 text-xs text-slate-500">
                     <span>{t('Best {value}', { value: formatCompact(bestMs) })}</span>
