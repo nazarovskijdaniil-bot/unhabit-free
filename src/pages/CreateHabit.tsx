@@ -19,7 +19,7 @@ export function CreateHabit() {
   const [startDate, setStartDate] = useState(() => Date.now());
   const [goalDays, setGoalDays] = useState('');
   const palette = resolveColor(color);
-  const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
+  const brandMark = `${import.meta.env.BASE_URL}brand-mark.png`;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -51,10 +51,10 @@ export function CreateHabit() {
           >
             {!symbol && icon === 'brand' && (
               <img
-                src={brandIcon}
+                src={brandMark}
                 alt=""
                 draggable={false}
-                className="pointer-events-none absolute inset-0 m-auto h-[70%] w-[70%] rounded-[28%] object-cover shadow-sm ring-1 ring-black/10 transition-opacity duration-200 group-focus-within:opacity-30 dark:ring-white/20"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-200 group-focus-within:opacity-30"
               />
             )}
             {!symbol && icon !== 'brand' && (

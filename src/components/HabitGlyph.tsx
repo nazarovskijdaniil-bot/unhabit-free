@@ -11,7 +11,7 @@ interface HabitGlyphProps {
 /** Colored habit badge with a custom glyph or the app mark as the default. */
 export function HabitGlyph({ habit, className = '', large = false }: HabitGlyphProps) {
   const palette = resolveColor(habit.color);
-  const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
+  const brandMark = `${import.meta.env.BASE_URL}brand-mark.png`;
   const useBrandIcon = habit.icon === 'brand' && !habit.symbol?.trim();
   const glyph = habitSymbol(habit);
 
@@ -22,10 +22,10 @@ export function HabitGlyph({ habit, className = '', large = false }: HabitGlyphP
     >
       {useBrandIcon ? (
         <img
-          src={brandIcon}
+          src={brandMark}
           alt=""
           draggable={false}
-          className="h-[72%] w-[72%] rounded-[28%] object-cover shadow-sm ring-1 ring-black/10 dark:ring-white/20"
+          className="h-full w-full object-contain"
         />
       ) : (
         <span className={symbolTextClass(glyph, large)}>{glyph}</span>
