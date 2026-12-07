@@ -80,7 +80,7 @@ export function HabitDetail() {
         <div className="flex items-center gap-3">
           <HabitGlyph habit={habit} className="w-12 h-12 rounded-2xl" large />
           <div>
-            <h1 className="font-brand text-2xl font-semibold tracking-tight">{habit.name}</h1>
+            <h1 className="font-brand text-2xl font-semibold tracking-tight" style={{ color: c.bg }}>{habit.name}</h1>
             {habit.description && <p className="text-sm text-slate-500">{habit.description}</p>}
           </div>
         </div>

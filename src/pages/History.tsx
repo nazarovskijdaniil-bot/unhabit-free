@@ -61,7 +61,7 @@ export function History() {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: h ? resolveColor(h.color).bg : '#94a3b8' }} />
                   <span className="font-medium">{typeLabel(e.type)}</span>
-                  <span className="text-slate-500">· {h ? `${habitSymbol(h)} ${h.name}` : t('Unknown')}</span>
+                  <span className="text-slate-500">· {h ? <>{habitSymbol(h)} <span style={{ color: resolveColor(h.color).bg }}>{h.name}</span></> : t('Unknown')}</span>
                 </div>
                 <span className="text-slate-500 text-xs">{formatDate(e.timestamp)}</span>
               </div>

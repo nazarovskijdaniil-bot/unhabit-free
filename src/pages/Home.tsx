@@ -80,7 +80,7 @@ export function Home() {
               <div className="flex items-center gap-3 mb-4">
                 <HabitGlyph habit={h} className="w-11 h-11 rounded-2xl shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold tracking-tight truncate">{h.name}</div>
+                  <div className="font-semibold tracking-tight truncate" style={{ color: c.bg }}>{h.name}</div>
                   <div className="text-xs text-slate-500 truncate">{h.description || '—'}</div>
                 </div>
               </div>

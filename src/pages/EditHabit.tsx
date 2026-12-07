@@ -24,7 +24,7 @@ export function EditHabit() {
   const [goalDays, setGoalDays] = useState('');
   const [loaded, setLoaded] = useState(false);
   const palette = resolveColor(color);
-  const brandMark = `${import.meta.env.BASE_URL}brand-mark.png`;
+  const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
 
   useEffect(() => {
     if (habit && !loaded) {
@@ -69,10 +69,10 @@ export function EditHabit() {
           >
             {!symbol && icon === 'brand' && (
               <img
-                src={brandMark}
+                src={brandIcon}
                 alt=""
                 draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-200 group-focus-within:opacity-30"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               />
             )}
             {!symbol && icon !== 'brand' && (
@@ -101,6 +101,7 @@ export function EditHabit() {
             onChange={(event) => setName(event.target.value)}
             required
             className="field min-h-14"
+            style={{ color: palette.bg, caretColor: palette.bg }}
           />
         </div>
       </div>
