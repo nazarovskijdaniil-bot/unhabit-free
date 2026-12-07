@@ -112,9 +112,16 @@ export function EditHabit() {
       </div>
 
       <div>
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           <label className="label mb-0">{t('Color')}</label>
-          <span className="font-mono text-[11px] uppercase tracking-wide text-slate-400">{palette.bg}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/70 bg-white/60 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:border-slate-800/70 dark:bg-slate-900/40 dark:text-slate-400">
+            <span
+              className="h-2 w-2 rounded-full ring-1 ring-black/10 dark:ring-white/20"
+              style={{ backgroundColor: palette.bg }}
+              aria-hidden="true"
+            />
+            {palette.bg}
+          </span>
         </div>
         <div className="mt-2">
           <HabitColorPicker value={color} onChange={setColor} />
