@@ -49,7 +49,7 @@ const tr: Partial<Dict> = {
   "Theme": "Tema", "System": "Sistem", "Light": "Açık", "Dark": "Koyu",
   "Install App": "Uygulamayı yükle",
   "App is installed and running in standalone mode.": "Uygulama yüklü ve bağımsız modda çalışıyor.",
-  "Install Bad Habit Break": "Bad Habit Break'i yükle",
+  "Install UNHABIT": "UNHABIT'i yükle",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Tarayıcı menüsü → “Ana ekrana ekle”. İlk yüklemeden sonra uygulama çevrimdışı çalışır.",
   "Optional Encryption (AES-256-GCM)": "İsteğe bağlı şifreleme (AES-256-GCM)",
   "Encrypt export with a password": "Dışa aktarımı parolayla şifrele",
@@ -76,6 +76,9 @@ const tr: Partial<Dict> = {
   "Something went wrong": "Bir şeyler ters gitti", "Loading your progress…": "İlerlemeniz yükleniyor…",
   "Relapse saved. New streak started.": "Nüks kaydedildi. Yeni seri başladı.",
   "Habit archived.": "Alışkanlık arşivlendi.",
+  "Today": "Bugün", "Now": "Şimdi", "Done": "Tamam", "Time": "Saat",
+  "Hours": "Saat", "Minutes": "Dakika",
+  "Previous month": "Önceki ay", "Next month": "Sonraki ay",
 };
 
 export default tr;

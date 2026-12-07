@@ -49,7 +49,7 @@ const ja: Partial<Dict> = {
   "Theme": "テーマ", "System": "システム", "Light": "ライト", "Dark": "ダーク",
   "Install App": "アプリをインストール",
   "App is installed and running in standalone mode.": "アプリはインストール済みで、スタンドアロンで動作しています。",
-  "Install Bad Habit Break": "Bad Habit Breakをインストール",
+  "Install UNHABIT": "UNHABITをインストール",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "ブラウザメニュー →「ホーム画面に追加」。初回読み込み後はオフラインで動作します。",
   "Optional Encryption (AES-256-GCM)": "任意の暗号化（AES-256-GCM）",
   "Encrypt export with a password": "エクスポートをパスワードで暗号化",
@@ -76,6 +76,9 @@ const ja: Partial<Dict> = {
   "Something went wrong": "問題が発生しました", "Loading your progress…": "進捗を読み込み中…",
   "Relapse saved. New streak started.": "再発を保存しました。新しい連続が始まりました。",
   "Habit archived.": "習慣をアーカイブしました。",
+  "Today": "今日", "Now": "現在", "Done": "完了", "Time": "時刻",
+  "Hours": "時", "Minutes": "分",
+  "Previous month": "前の月", "Next month": "次の月",
 };
 
 export default ja;

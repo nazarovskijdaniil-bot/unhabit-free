@@ -53,7 +53,7 @@ export function Settings() {
 
   async function shareCode() {
     if (navigator.share) {
-      try { await navigator.share({ title: 'Bad Habit Break backup', text: genCode }); } catch { /* cancelled */ }
+      try { await navigator.share({ title: 'UNHABIT backup', text: genCode }); } catch { /* cancelled */ }
     } else {
       await copyCode();
     }
@@ -88,7 +88,7 @@ export function Settings() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `bad-habit-break-${Date.now()}.hbt`;
+      a.download = `unhabit-${Date.now()}.hbt`;
       a.click();
       URL.revokeObjectURL(url);
       setMsg(t('Backup file downloaded.'));
@@ -142,7 +142,7 @@ export function Settings() {
         {installed ? (
           <p className="text-sm text-emerald-600">{t('App is installed and running in standalone mode.')}</p>
         ) : canInstall ? (
-          <button onClick={install} className="btn-primary text-sm">{t('Install Bad Habit Break')}</button>
+          <button onClick={install} className="btn-primary text-sm">{t('Install UNHABIT')}</button>
         ) : (
           <p className="text-sm text-slate-500">{t('Use your browser menu → “Add to Home Screen”. The app works offline after the first load.')}</p>
         )}

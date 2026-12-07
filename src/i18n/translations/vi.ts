@@ -49,7 +49,7 @@ const vi: Partial<Dict> = {
   "Theme": "Giao diện", "System": "Hệ thống", "Light": "Sáng", "Dark": "Tối",
   "Install App": "Cài ứng dụng",
   "App is installed and running in standalone mode.": "Ứng dụng đã cài và chạy ở chế độ độc lập.",
-  "Install Bad Habit Break": "Cài Bad Habit Break",
+  "Install UNHABIT": "Cài UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Dùng menu trình duyệt → “Thêm vào Màn hình chính”. Ứng dụng hoạt động ngoại tuyến sau lần tải đầu.",
   "Optional Encryption (AES-256-GCM)": "Mã hóa tùy chọn (AES-256-GCM)",
   "Encrypt export with a password": "Mã hóa bản xuất bằng mật khẩu",
@@ -76,6 +76,9 @@ const vi: Partial<Dict> = {
   "Something went wrong": "Đã xảy ra lỗi", "Loading your progress…": "Đang tải tiến độ…",
   "Relapse saved. New streak started.": "Đã lưu tái phát. Bắt đầu chuỗi mới.",
   "Habit archived.": "Đã lưu trữ thói quen.",
+  "Today": "Hôm nay", "Now": "Bây giờ", "Done": "Xong", "Time": "Thời gian",
+  "Hours": "Giờ", "Minutes": "Phút",
+  "Previous month": "Tháng trước", "Next month": "Tháng sau",
 };
 
 export default vi;

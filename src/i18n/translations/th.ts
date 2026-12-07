@@ -49,7 +49,7 @@ const th: Partial<Dict> = {
   "Theme": "ธีม", "System": "ระบบ", "Light": "สว่าง", "Dark": "มืด",
   "Install App": "ติดตั้งแอป",
   "App is installed and running in standalone mode.": "แอปติดตั้งและทำงานแบบสแตนด์อโลน",
-  "Install Bad Habit Break": "ติดตั้ง Bad Habit Break",
+  "Install UNHABIT": "ติดตั้ง UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "เมนูเบราว์เซอร์ → “เพิ่มไปยังหน้าจอโฮม” แอปทำงานออฟไลน์หลังโหลดครั้งแรก",
   "Optional Encryption (AES-256-GCM)": "การเข้ารหัสเสริม (AES-256-GCM)",
   "Encrypt export with a password": "เข้ารหัสการส่งออกด้วยรหัสผ่าน",
@@ -76,6 +76,9 @@ const th: Partial<Dict> = {
   "Something went wrong": "เกิดข้อผิดพลาด", "Loading your progress…": "กำลังโหลดความคืบหน้า…",
   "Relapse saved. New streak started.": "บันทึกแล้ว เริ่มต่อเนื่องใหม่",
   "Habit archived.": "เก็บนิสัยในคลังแล้ว",
+  "Today": "วันนี้", "Now": "ตอนนี้", "Done": "เสร็จสิ้น", "Time": "เวลา",
+  "Hours": "ชั่วโมง", "Minutes": "นาที",
+  "Previous month": "เดือนก่อนหน้า", "Next month": "เดือนถัดไป",
 };
 
 export default th;

@@ -49,7 +49,7 @@ const ko: Partial<Dict> = {
   "Theme": "테마", "System": "시스템", "Light": "라이트", "Dark": "다크",
   "Install App": "앱 설치",
   "App is installed and running in standalone mode.": "앱이 설치되어 독립 모드로 실행 중입니다.",
-  "Install Bad Habit Break": "Bad Habit Break 설치",
+  "Install UNHABIT": "UNHABIT 설치",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "브라우저 메뉴 → ‘홈 화면에 추가’. 첫 로드 후 오프라인으로 작동합니다.",
   "Optional Encryption (AES-256-GCM)": "선택적 암호화 (AES-256-GCM)",
   "Encrypt export with a password": "내보내기를 비밀번호로 암호화",
@@ -76,6 +76,9 @@ const ko: Partial<Dict> = {
   "Something went wrong": "문제가 발생했습니다", "Loading your progress…": "진행 상황을 불러오는 중…",
   "Relapse saved. New streak started.": "재발이 저장되었습니다. 새 연속이 시작되었습니다.",
   "Habit archived.": "습관이 보관되었습니다.",
+  "Today": "오늘", "Now": "지금", "Done": "완료", "Time": "시간",
+  "Hours": "시", "Minutes": "분",
+  "Previous month": "이전 달", "Next month": "다음 달",
 };
 
 export default ko;

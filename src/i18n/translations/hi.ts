@@ -49,7 +49,7 @@ const hi: Partial<Dict> = {
   "Theme": "थीम", "System": "सिस्टम", "Light": "लाइट", "Dark": "डार्क",
   "Install App": "ऐप इंस्टॉल करें",
   "App is installed and running in standalone mode.": "ऐप इंस्टॉल है और स्टैंडअलोन मोड में चल रहा है।",
-  "Install Bad Habit Break": "Bad Habit Break इंस्टॉल करें",
+  "Install UNHABIT": "UNHABIT इंस्टॉल करें",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "ब्राउज़र मेनू → “होम स्क्रीन पर जोड़ें”। पहली बार लोड होने के बाद ऐप ऑफ़लाइन काम करता है।",
   "Optional Encryption (AES-256-GCM)": "वैकल्पिक एन्क्रिप्शन (AES-256-GCM)",
   "Encrypt export with a password": "एक्सपोर्ट को पासवर्ड से एन्क्रिप्ट करें",
@@ -76,6 +76,9 @@ const hi: Partial<Dict> = {
   "Something went wrong": "कुछ गलत हो गया", "Loading your progress…": "आपकी प्रगति लोड हो रही है…",
   "Relapse saved. New streak started.": "पुनःपतन सहेजा गया। नई श्रृंखला शुरू।",
   "Habit archived.": "आदत संग्रहीत हुई।",
+  "Today": "आज", "Now": "अभी", "Done": "हो गया", "Time": "समय",
+  "Hours": "घंटे", "Minutes": "मिनट",
+  "Previous month": "पिछला महीना", "Next month": "अगला महीना",
 };
 
 export default hi;

@@ -49,7 +49,7 @@ const zh: Partial<Dict> = {
   "Theme": "主题", "System": "系统", "Light": "浅色", "Dark": "深色",
   "Install App": "安装应用",
   "App is installed and running in standalone mode.": "应用已安装并以独立模式运行。",
-  "Install Bad Habit Break": "安装 Bad Habit Break",
+  "Install UNHABIT": "安装 UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "使用浏览器菜单 →“添加到主屏幕”。首次加载后可离线使用。",
   "Optional Encryption (AES-256-GCM)": "可选加密（AES-256-GCM）",
   "Encrypt export with a password": "用密码加密导出",
@@ -76,6 +76,9 @@ const zh: Partial<Dict> = {
   "Something went wrong": "出错了", "Loading your progress…": "正在加载你的进度…",
   "Relapse saved. New streak started.": "复发已保存。新的连续开始。",
   "Habit archived.": "习惯已归档。",
+  "Today": "今天", "Now": "现在", "Done": "完成", "Time": "时间",
+  "Hours": "小时", "Minutes": "分钟",
+  "Previous month": "上个月", "Next month": "下个月",
 };
 
 export default zh;

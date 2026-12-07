@@ -22,7 +22,7 @@ export const backupService = {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `bad-habit-break-backup-${Date.now()}.hbt`;
+    a.download = `unhabit-backup-${Date.now()}.hbt`;
     a.click();
     URL.revokeObjectURL(url);
   },

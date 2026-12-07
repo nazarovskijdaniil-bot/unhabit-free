@@ -49,7 +49,7 @@ const uk: Partial<Dict> = {
   "Theme": "Тема", "System": "Системна", "Light": "Світла", "Dark": "Темна",
   "Install App": "Встановити застосунок",
   "App is installed and running in standalone mode.": "Застосунок встановлено й працює автономно.",
-  "Install Bad Habit Break": "Встановити Bad Habit Break",
+  "Install UNHABIT": "Встановити UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Меню браузера → «Додати на головний екран». Після першого завантаження застосунок працює офлайн.",
   "Optional Encryption (AES-256-GCM)": "Шифрування (AES-256-GCM, необов'язково)",
   "Encrypt export with a password": "Шифрувати експорт паролем",
@@ -76,6 +76,9 @@ const uk: Partial<Dict> = {
   "Something went wrong": "Щось пішло не так", "Loading your progress…": "Завантажуємо ваш прогрес…",
   "Relapse saved. New streak started.": "Зрив збережено. Розпочато нову серію.",
   "Habit archived.": "Звичку заархівовано.",
+  "Today": "Сьогодні", "Now": "Зараз", "Done": "Готово", "Time": "Час",
+  "Hours": "Години", "Minutes": "Хвилини",
+  "Previous month": "Попередній місяць", "Next month": "Наступний місяць",
 };
 
 export default uk;

@@ -16,9 +16,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['brand-icon.png', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png', 'robots.txt'],
       manifest: {
-        name: 'Bad Habit Break',
-        short_name: 'HabitBreak',
-        description: 'Quit bad habits and track your sobriety.',
+        name: 'UNHABIT',
+        short_name: 'UNHABIT',
+        description: 'UNHABIT — quit bad habits and track your sober streak.',
         theme_color: '#070c08',
         background_color: '#070c08',
         display: 'standalone',

@@ -49,7 +49,7 @@ const fa: Partial<Dict> = {
   "Theme": "پوسته", "System": "سیستم", "Light": "روشن", "Dark": "تیره",
   "Install App": "نصب برنامه",
   "App is installed and running in standalone mode.": "برنامه نصب شده و مستقل اجرا می‌شود.",
-  "Install Bad Habit Break": "نصب Bad Habit Break",
+  "Install UNHABIT": "نصب UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "از منوی مرورگر → «افزودن به صفحه اصلی». برنامه پس از بارگذاری اول آفلاین کار می‌کند.",
   "Optional Encryption (AES-256-GCM)": "رمزگذاری اختیاری (AES-256-GCM)",
   "Encrypt export with a password": "رمزگذاری خروجی با گذرواژه",
@@ -76,6 +76,9 @@ const fa: Partial<Dict> = {
   "Something went wrong": "خطایی رخ داد", "Loading your progress…": "در حال بارگذاری پیشرفت…",
   "Relapse saved. New streak started.": "لغزش ذخیره شد. زنجیره جدید آغاز شد.",
   "Habit archived.": "عادت بایگانی شد.",
+  "Today": "امروز", "Now": "اکنون", "Done": "انجام شد", "Time": "زمان",
+  "Hours": "ساعت", "Minutes": "دقیقه",
+  "Previous month": "ماه قبل", "Next month": "ماه بعد",
 };
 
 export default fa;

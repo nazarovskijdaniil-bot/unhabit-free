@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Home, BarChart3, Settings, Archive, Plus, History as HistoryIcon } from 'lucide-react';
 import { useI18n } from '../hooks/useI18n';
 
@@ -20,14 +21,21 @@ const mobileItems = [
 
 export function Layout() {
   const { t } = useI18n();
+  const location = useLocation();
+  const scrollRef = useRef<HTMLElement>(null);
+  const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
+
+  useLayoutEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
+
   return (
-    <div className="app-ambient min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="app-ambient safe-top h-dvh overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <aside className="hidden lg:flex fixed top-0 start-0 h-full w-60 flex-col border-e border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl z-30">
         <div className="flex items-center gap-3 px-5 py-5">
-          <img src="/brand-icon.png" alt="" className="h-10 w-10 rounded-2xl object-cover ring-1 ring-brand-400/35 shadow-[0_0_28px_-8px_rgba(163,255,18,0.65)]" />
+          <img src={brandIcon} alt="" className="h-10 w-10 rounded-2xl object-cover ring-1 ring-brand-400/35 shadow-[0_0_28px_-8px_rgba(163,255,18,0.65)]" />
           <div className="leading-tight">
-            <div className="font-brand text-[13px] font-semibold tracking-tight">Bad Habit</div>
-            <div className="font-brand text-[13px] font-semibold tracking-tight text-brand-700 dark:text-brand-300">Break</div>
+            <div className="font-brand text-[14px] font-semibold tracking-tight">UN<span className="text-brand-700 dark:text-brand-300">HABIT</span></div>
           </div>
         </div>
         <div className="mx-5 h-px bg-slate-200/70 dark:bg-slate-800/70" />
@@ -85,12 +93,15 @@ export function Layout() {
         </div>
       </nav>
 
-      <NavLink to="/new" aria-label={t('New Habit')} className="lg:hidden fixed bottom-20 end-4 z-30 w-12 h-12 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center shadow-[0_0_32px_-8px_rgba(163,255,18,0.8)]">
+      <NavLink to="/new" aria-label={t('New Habit')} className="lg:hidden fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 z-30 w-12 h-12 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center shadow-[0_0_32px_-8px_rgba(163,255,18,0.8)]">
         <Plus size={22} strokeWidth={2.6} />
       </NavLink>
 
-      <main className="min-h-screen pb-24 lg:pb-6 lg:ms-60">
-        <div className="max-w-5xl mx-auto px-4 py-6 lg:px-8">
+      <main
+        ref={scrollRef}
+        className="app-scroll h-full overflow-y-auto overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))] lg:ms-60 lg:pb-6"
+      >
+        <div className="max-w-5xl mx-auto px-4 pt-6 lg:px-8">
           <Outlet />
         </div>
       </main>

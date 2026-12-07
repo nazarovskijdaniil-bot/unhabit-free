@@ -49,7 +49,7 @@ const ar: Partial<Dict> = {
   "Theme": "المظهر", "System": "النظام", "Light": "فاتح", "Dark": "داكن",
   "Install App": "تثبيت التطبيق",
   "App is installed and running in standalone mode.": "التطبيق مثبت ويعمل في الوضع المستقل.",
-  "Install Bad Habit Break": "تثبيت Bad Habit Break",
+  "Install UNHABIT": "تثبيت UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "استخدم قائمة المتصفح → «إضافة إلى الشاشة الرئيسية». يعمل التطبيق دون إنترنت بعد التحميل الأول.",
   "Optional Encryption (AES-256-GCM)": "تشفير اختياري (AES-256-GCM)",
   "Encrypt export with a password": "تشفير التصدير بكلمة مرور",
@@ -76,6 +76,9 @@ const ar: Partial<Dict> = {
   "Something went wrong": "حدث خطأ ما", "Loading your progress…": "جارٍ تحميل تقدمك…",
   "Relapse saved. New streak started.": "تم حفظ الانتكاسة. بدأت سلسلة جديدة.",
   "Habit archived.": "تمت أرشفة العادة.",
+  "Today": "اليوم", "Now": "الآن", "Done": "تم", "Time": "الوقت",
+  "Hours": "الساعات", "Minutes": "الدقائق",
+  "Previous month": "الشهر السابق", "Next month": "الشهر التالي",
 };
 
 export default ar;

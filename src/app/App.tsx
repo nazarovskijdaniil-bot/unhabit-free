@@ -25,6 +25,48 @@ export default function App() {
       }
     });
   }, []);
+
+  useEffect(() => {
+    const standaloneQuery = window.matchMedia('(display-mode: standalone)');
+    const isStandalone = () =>
+      standaloneQuery.matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    const isEditable = (target: EventTarget | null) =>
+      target instanceof Element && !!target.closest('input, textarea, select, [contenteditable="true"]');
+
+    const blockGesture = (event: Event) => {
+      if (isStandalone()) event.preventDefault();
+    };
+    const blockPinch = (event: TouchEvent) => {
+      if (isStandalone() && event.touches.length > 1) event.preventDefault();
+    };
+    const blockContextMenu = (event: MouseEvent) => {
+      if (!isStandalone() || isEditable(event.target)) return;
+      event.preventDefault();
+    };
+    const blockCopy = (event: ClipboardEvent) => {
+      if (isEditable(event.target)) return;
+      event.preventDefault();
+    };
+    const blockDrag = (event: DragEvent) => {
+      if (isStandalone()) event.preventDefault();
+    };
+
+    document.addEventListener('gesturestart', blockGesture);
+    document.addEventListener('gesturechange', blockGesture);
+    document.addEventListener('touchmove', blockPinch, { passive: false });
+    document.addEventListener('contextmenu', blockContextMenu);
+    document.addEventListener('copy', blockCopy);
+    document.addEventListener('dragstart', blockDrag);
+    return () => {
+      document.removeEventListener('gesturestart', blockGesture);
+      document.removeEventListener('gesturechange', blockGesture);
+      document.removeEventListener('touchmove', blockPinch);
+      document.removeEventListener('contextmenu', blockContextMenu);
+      document.removeEventListener('copy', blockCopy);
+      document.removeEventListener('dragstart', blockDrag);
+    };
+  }, []);
   return (
     <BrowserRouter basename={basename}>
       <Routes>

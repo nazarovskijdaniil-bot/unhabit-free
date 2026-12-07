@@ -49,7 +49,7 @@ const he: Partial<Dict> = {
   "Theme": "ערכת נושא", "System": "מערכת", "Light": "בהיר", "Dark": "כהה",
   "Install App": "התקן אפליקציה",
   "App is installed and running in standalone mode.": "האפליקציה מותקנת ופועלת במצב עצמאי.",
-  "Install Bad Habit Break": "התקן Bad Habit Break",
+  "Install UNHABIT": "התקן UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "תפריט הדפדפן → ״הוסף למסך הבית״. האפליקציה עובדת ללא אינטרנט לאחר הטעינה הראשונה.",
   "Optional Encryption (AES-256-GCM)": "הצפנה אופציונלית (AES-256-GCM)",
   "Encrypt export with a password": "הצפן ייצוא בסיסמה",
@@ -76,6 +76,9 @@ const he: Partial<Dict> = {
   "Something went wrong": "משהו השתבש", "Loading your progress…": "טוען את ההתקדמות…",
   "Relapse saved. New streak started.": "הנפילה נשמרה. רצף חדש התחיל.",
   "Habit archived.": "ההרגל הועבר לארכיון.",
+  "Today": "היום", "Now": "עכשיו", "Done": "סיום", "Time": "שעה",
+  "Hours": "שעות", "Minutes": "דקות",
+  "Previous month": "החודש הקודם", "Next month": "החודש הבא",
 };
 
 export default he;

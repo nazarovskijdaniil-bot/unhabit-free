@@ -49,7 +49,7 @@ const ru: Partial<Dict> = {
   "Theme": "Тема", "System": "Системная", "Light": "Светлая", "Dark": "Тёмная",
   "Install App": "Установить приложение",
   "App is installed and running in standalone mode.": "Приложение установлено и работает в автономном режиме.",
-  "Install Bad Habit Break": "Установить Bad Habit Break",
+  "Install UNHABIT": "Установить UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Откройте меню браузера → «Добавить на главный экран». После первой загрузки приложение работает офлайн.",
   "Optional Encryption (AES-256-GCM)": "Шифрование (AES-256-GCM, необязательно)",
   "Encrypt export with a password": "Шифровать экспорт паролем",
@@ -76,6 +76,9 @@ const ru: Partial<Dict> = {
   "Something went wrong": "Что-то пошло не так", "Loading your progress…": "Загружаем ваш прогресс…",
   "Relapse saved. New streak started.": "Срыв сохранён. Начата новая серия.",
   "Habit archived.": "Привычка в архиве.",
+  "Today": "Сегодня", "Now": "Сейчас", "Done": "Готово", "Time": "Время",
+  "Hours": "Часы", "Minutes": "Минуты",
+  "Previous month": "Предыдущий месяц", "Next month": "Следующий месяц",
 };
 
 export default ru;

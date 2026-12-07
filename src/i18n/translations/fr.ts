@@ -49,7 +49,7 @@ const fr: Partial<Dict> = {
   "Theme": "Thème", "System": "Système", "Light": "Clair", "Dark": "Sombre",
   "Install App": "Installer l'application",
   "App is installed and running in standalone mode.": "L'application est installée et fonctionne en mode autonome.",
-  "Install Bad Habit Break": "Installer Bad Habit Break",
+  "Install UNHABIT": "Installer UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Menu du navigateur → « Ajouter à l'écran d'accueil ». L'app fonctionne hors ligne après le premier chargement.",
   "Optional Encryption (AES-256-GCM)": "Chiffrement facultatif (AES-256-GCM)",
   "Encrypt export with a password": "Chiffrer l'export avec un mot de passe",
@@ -76,6 +76,9 @@ const fr: Partial<Dict> = {
   "Something went wrong": "Une erreur est survenue", "Loading your progress…": "Chargement de votre progression…",
   "Relapse saved. New streak started.": "Rechute enregistrée. Nouvelle série commencée.",
   "Habit archived.": "Habitude archivée.",
+  "Today": "Aujourd'hui", "Now": "Maintenant", "Done": "Terminé", "Time": "Heure",
+  "Hours": "Heures", "Minutes": "Minutes",
+  "Previous month": "Mois précédent", "Next month": "Mois suivant",
 };
 
 export default fr;

@@ -49,7 +49,7 @@ const sv: Partial<Dict> = {
   "Theme": "Tema", "System": "System", "Light": "Ljust", "Dark": "Mörkt",
   "Install App": "Installera appen",
   "App is installed and running in standalone mode.": "Appen är installerad och körs fristående.",
-  "Install Bad Habit Break": "Installera Bad Habit Break",
+  "Install UNHABIT": "Installera UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Webbläsarmenyn → ”Lägg till på hemskärmen”. Appen fungerar offline efter första laddningen.",
   "Optional Encryption (AES-256-GCM)": "Valfri kryptering (AES-256-GCM)",
   "Encrypt export with a password": "Kryptera exporten med lösenord",
@@ -76,6 +76,9 @@ const sv: Partial<Dict> = {
   "Something went wrong": "Något gick fel", "Loading your progress…": "Laddar din progress…",
   "Relapse saved. New streak started.": "Återfall sparat. Ny svit startad.",
   "Habit archived.": "Vanan arkiverades.",
+  "Today": "Idag", "Now": "Nu", "Done": "Klart", "Time": "Tid",
+  "Hours": "Timmar", "Minutes": "Minuter",
+  "Previous month": "Föregående månad", "Next month": "Nästa månad",
 };
 
 export default sv;

@@ -49,7 +49,7 @@ const en: Partial<Dict> = {
   "Theme": "Theme", "System": "System", "Light": "Light", "Dark": "Dark",
   "Install App": "Install App",
   "App is installed and running in standalone mode.": "App is installed and running in standalone mode.",
-  "Install Bad Habit Break": "Install Bad Habit Break",
+  "Install UNHABIT": "Install UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.",
   "Optional Encryption (AES-256-GCM)": "Optional Encryption (AES-256-GCM)",
   "Encrypt export with a password": "Encrypt export with a password",
@@ -77,6 +77,9 @@ const en: Partial<Dict> = {
   "No events yet.": "No events yet.",
   "Relapse saved. New streak started.": "Relapse saved. New streak started.",
   "Habit archived.": "Habit archived.",
+  "Today": "Today", "Now": "Now", "Done": "Done", "Time": "Time",
+  "Hours": "Hours", "Minutes": "Minutes",
+  "Previous month": "Previous month", "Next month": "Next month",
 };
 
 export default en;

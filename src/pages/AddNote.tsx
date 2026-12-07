@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { noteService } from '../services/noteService';
 import { useI18n } from '../hooks/useI18n';
-import { toLocalDateTimeInput } from '../utils/format';
+import { DateTimePicker } from '../components/DateTimePicker';
 
 export function AddNote() {
   const { t } = useI18n();
@@ -10,13 +10,12 @@ export function AddNote() {
   const nav = useNavigate();
   const [content, setContent] = useState('');
   const [mood, setMood] = useState(3);
-  const [dateStr, setDateStr] = useState(() => toLocalDateTimeInput());
+  const [date, setDate] = useState(() => Date.now());
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!id || !content.trim()) return;
-    const parsed = new Date(dateStr).getTime();
-    await noteService.create({ habitId: id, content: content.trim(), mood, date: Number.isNaN(parsed) ? Date.now() : parsed });
+    await noteService.create({ habitId: id, content: content.trim(), mood, date });
     nav(`/habit/${id}`);
   }
 
@@ -25,7 +24,7 @@ export function AddNote() {
       <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('Add Note')}</h1>
       <div>
         <label className="label">{t('Date')}</label>
-        <input aria-label={t('Date')} type="datetime-local" value={dateStr} onChange={(e) => setDateStr(e.target.value)} className="field" />
+        <DateTimePicker value={date} onChange={setDate} ariaLabel={t('Date')} />
       </div>
       <div>
         <label className="label">{t('Mood: {mood}/5', { mood })}</label>

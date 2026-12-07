@@ -49,7 +49,7 @@ const id: Partial<Dict> = {
   "Theme": "Tema", "System": "Sistem", "Light": "Terang", "Dark": "Gelap",
   "Install App": "Pasang Aplikasi",
   "App is installed and running in standalone mode.": "Aplikasi terpasang dan berjalan dalam mode mandiri.",
-  "Install Bad Habit Break": "Pasang Bad Habit Break",
+  "Install UNHABIT": "Pasang UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Gunakan menu browser → “Tambahkan ke Layar Utama”. Aplikasi berfungsi offline setelah pemuatan pertama.",
   "Optional Encryption (AES-256-GCM)": "Enkripsi Opsional (AES-256-GCM)",
   "Encrypt export with a password": "Enkripsi ekspor dengan kata sandi",
@@ -76,6 +76,9 @@ const id: Partial<Dict> = {
   "Something went wrong": "Terjadi kesalahan", "Loading your progress…": "Memuat progres Anda…",
   "Relapse saved. New streak started.": "Kambuh disimpan. Rentetan baru dimulai.",
   "Habit archived.": "Kebiasaan diarsipkan.",
+  "Today": "Hari ini", "Now": "Sekarang", "Done": "Selesai", "Time": "Waktu",
+  "Hours": "Jam", "Minutes": "Menit",
+  "Previous month": "Bulan sebelumnya", "Next month": "Bulan berikutnya",
 };
 
 export default id;

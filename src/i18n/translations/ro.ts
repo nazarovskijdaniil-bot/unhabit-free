@@ -49,7 +49,7 @@ const ro: Partial<Dict> = {
   "Theme": "Temă", "System": "Sistem", "Light": "Luminoasă", "Dark": "Întunecată",
   "Install App": "Instalează aplicația",
   "App is installed and running in standalone mode.": "Aplicația este instalată și rulează autonom.",
-  "Install Bad Habit Break": "Instalează Bad Habit Break",
+  "Install UNHABIT": "Instalează UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Meniul browserului → „Adaugă pe ecranul principal”. Aplicația funcționează offline după prima încărcare.",
   "Optional Encryption (AES-256-GCM)": "Criptare opțională (AES-256-GCM)",
   "Encrypt export with a password": "Criptează exportul cu parolă",
@@ -76,6 +76,9 @@ const ro: Partial<Dict> = {
   "Something went wrong": "Ceva a mers greșit", "Loading your progress…": "Se încarcă progresul…",
   "Relapse saved. New streak started.": "Recădere salvată. Serie nouă începută.",
   "Habit archived.": "Obicei arhivat.",
+  "Today": "Astăzi", "Now": "Acum", "Done": "Gata", "Time": "Ora",
+  "Hours": "Ore", "Minutes": "Minute",
+  "Previous month": "Luna anterioară", "Next month": "Luna următoare",
 };
 
 export default ro;

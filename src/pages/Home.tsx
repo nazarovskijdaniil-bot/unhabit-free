@@ -55,7 +55,7 @@ export function Home() {
 
       {filtered.length === 0 && (
         <div className="text-center py-16">
-          <img src="/brand-icon.png" alt="" className="w-20 h-20 mx-auto mb-4 rounded-2xl object-cover ring-1 ring-brand-400/25 opacity-90" />
+          <img src={`${import.meta.env.BASE_URL}brand-icon.png`} alt="" className="w-20 h-20 mx-auto mb-4 rounded-2xl object-cover ring-1 ring-brand-400/25 opacity-90" />
           <p className="text-slate-500 mb-4">{t('No habits yet. Create your first one.')}</p>
           <Link to="/new" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-400 text-slate-950 font-semibold hover:bg-brand-300 transition">
             {t('New Habit')}

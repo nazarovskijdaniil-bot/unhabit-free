@@ -1,4 +1,4 @@
-# Bad Habit Break — PWA
+# UNHABIT — PWA
 
 A complete, offline-first PWA for quitting bad habits. It recreates the core experience of a sober/quit tracker: a live timer per habit, a goal ring, relapse logging with history, notes, achievements, statistics and portable encrypted backups.
 
@@ -39,6 +39,29 @@ The source artwork “Неоновое дерево в разорванном к
 - `public/apple-touch-icon.png` (180×180)
 - `public/favicon-32x32.png`, `public/favicon-16x16.png`
 - `public/brand-icon.png` (in-app sidebar, splash and empty state)
+
+## Deploying to GitHub Pages
+
+The app is fully static, so GitHub Pages is enough. The repository includes `.github/workflows/deploy.yml`:
+
+1. Push the project to GitHub (`main` branch).
+2. Open **Settings → Pages → Build and deployment** and choose **Source: GitHub Actions**.
+3. The workflow installs dependencies, builds with the correct base path and deploys `dist`.
+4. Open `https://<user>.github.io/<repo>/`.
+
+The workflow automatically uses `/` for `<user>.github.io` repositories and `/<repo>/` for project repositories. If you build manually:
+
+```bash
+# project site: https://user.github.io/my-repo/
+VITE_BASE_PATH=/my-repo/ npm run build
+
+# user site or custom domain: https://user.github.io/ or https://example.com/
+VITE_BASE_PATH=/ npm run build
+```
+
+`postbuild` creates `dist/404.html` as an SPA fallback so deep links and page reloads work on GitHub Pages. `.nojekyll` is included as well.
+
+**Important:** GitHub only hosts the static application. Your habits, events and notes are stored in the browser’s IndexedDB for the GitHub Pages origin. They are not uploaded to GitHub. To move data between devices or between a local build and GitHub Pages, use **Settings → Transfer Code (HB1)** or a `.hbt` backup file.
 
 ## Typography
 

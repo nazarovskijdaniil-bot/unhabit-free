@@ -4,10 +4,11 @@ import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
 import { COLOR_MAP } from '../utils/colors';
-import { formatDuration, pad, toLocalDateTimeInput, formatCompact } from '../utils/format';
+import { formatDuration, pad, formatCompact } from '../utils/format';
 import { habitSymbol, symbolTextClass } from '../utils/habitSymbol';
 import { ProgressRing } from '../components/ProgressRing';
 import { HabitTimer } from '../components/HabitTimer';
+import { DateTimePicker } from '../components/DateTimePicker';
 import { goalService } from '../services/goalService';
 import { statisticsService } from '../services/statisticsService';
 import { Archive, Edit, Plus, AlertTriangle, Trash2, Save, X } from 'lucide-react';
@@ -181,15 +182,22 @@ function StatCard({ label, value }: { label: string; value: any }) {
 
 function RelapseModal({ habitId, onClose }: { habitId: string; onClose: () => void }) {
   const { t } = useI18n();
-  const [dateStr, setDateStr] = useState(() => toLocalDateTimeInput());
+  const [date, setDate] = useState(() => Date.now());
   const [reason, setReason] = useState('');
   const [mood, setMood] = useState(3);
   const [comment, setComment] = useState('');
+  useEffect(() => {
+    const main = document.querySelector<HTMLElement>('main.app-scroll');
+    const previous = main?.style.overflowY ?? '';
+    if (main) main.style.overflowY = 'hidden';
+    return () => {
+      if (main) main.style.overflowY = previous;
+    };
+  }, []);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = new Date(dateStr).getTime();
     const { relapseService } = await import('../services/relapseService');
-    await relapseService.relapse({ habitId, timestamp: Number.isNaN(parsed) ? Date.now() : parsed, reason, mood, comment });
+    await relapseService.relapse({ habitId, timestamp: date, reason, mood, comment });
     onClose();
   }
   return (
@@ -199,7 +207,7 @@ function RelapseModal({ habitId, onClose }: { habitId: string; onClose: () => vo
         <form onSubmit={submit} className="space-y-3">
           <div>
             <label className="block text-sm mb-1">{t('Date & time')}</label>
-            <input aria-label={t('Relapse date')} type="datetime-local" value={dateStr} onChange={(e) => setDateStr(e.target.value)} className="field" />
+            <DateTimePicker value={date} onChange={setDate} ariaLabel={t('Relapse date')} />
           </div>
           <div>
             <label className="block text-sm mb-1">{t('Reason')}</label>

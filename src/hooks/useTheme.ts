@@ -7,6 +7,7 @@ export function useTheme() {
   useEffect(() => {
     const apply = (dark: boolean) => {
       document.documentElement.classList.toggle('dark', dark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#070c08' : '#f5f7f2');
       setResolved(dark ? 'dark' : 'light');
     };
     if (theme === 'system') {

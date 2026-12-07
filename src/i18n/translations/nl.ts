@@ -49,7 +49,7 @@ const nl: Partial<Dict> = {
   "Theme": "Thema", "System": "Systeem", "Light": "Licht", "Dark": "Donker",
   "Install App": "App installeren",
   "App is installed and running in standalone mode.": "De app is geïnstalleerd en draait in zelfstandige modus.",
-  "Install Bad Habit Break": "Bad Habit Break installeren",
+  "Install UNHABIT": "UNHABIT installeren",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "Gebruik het browsermenu → ‘Toevoegen aan startscherm’. De app werkt offline na de eerste keer laden.",
   "Optional Encryption (AES-256-GCM)": "Optionele versleuteling (AES-256-GCM)",
   "Encrypt export with a password": "Export versleutelen met wachtwoord",
@@ -76,6 +76,9 @@ const nl: Partial<Dict> = {
   "Something went wrong": "Er is iets misgegaan", "Loading your progress…": "Je voortgang wordt geladen…",
   "Relapse saved. New streak started.": "Terugval opgeslagen. Nieuwe reeks gestart.",
   "Habit archived.": "Gewoonte gearchiveerd.",
+  "Today": "Vandaag", "Now": "Nu", "Done": "Klaar", "Time": "Tijd",
+  "Hours": "Uren", "Minutes": "Minuten",
+  "Previous month": "Vorige maand", "Next month": "Volgende maand",
 };
 
 export default nl;

@@ -49,7 +49,7 @@ const zhTW: Partial<Dict> = {
   "Theme": "主題", "System": "系統", "Light": "淺色", "Dark": "深色",
   "Install App": "安裝應用程式",
   "App is installed and running in standalone mode.": "應用程式已安裝並以獨立模式執行。",
-  "Install Bad Habit Break": "安裝 Bad Habit Break",
+  "Install UNHABIT": "安裝 UNHABIT",
   "Use your browser menu → “Add to Home Screen”. The app works offline after the first load.": "使用瀏覽器選單 →「加入主畫面」。首次載入後可離線使用。",
   "Optional Encryption (AES-256-GCM)": "選用加密（AES-256-GCM）",
   "Encrypt export with a password": "用密碼加密匯出",
@@ -76,6 +76,9 @@ const zhTW: Partial<Dict> = {
   "Something went wrong": "發生錯誤", "Loading your progress…": "正在載入你的進度…",
   "Relapse saved. New streak started.": "復發已儲存。新的連續開始。",
   "Habit archived.": "習慣已封存。",
+  "Today": "今天", "Now": "現在", "Done": "完成", "Time": "時間",
+  "Hours": "小時", "Minutes": "分鐘",
+  "Previous month": "上個月", "Next month": "下個月",
 };
 
 export default zhTW;
