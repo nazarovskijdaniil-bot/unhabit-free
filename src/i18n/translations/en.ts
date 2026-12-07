@@ -100,6 +100,20 @@ const en: Partial<Dict> = {
   "Install the app for offline access and a full-screen experience.": "Install the app for offline access and a full-screen experience.",
   "Later": "Later",
   "Open Safari → Share → Add to Home Screen.": "Open Safari → Share → Add to Home Screen.",
+  "The urge doesn't run you.": "The urge doesn't run you.",
+  "Five minutes of weakness is not worth what you are building.": "Five minutes of weakness is not worth what you are building.",
+  "This craving is lying to you. Don't buy it.": "This craving is lying to you. Don't buy it.",
+  "Stop negotiating with weakness. You already know the answer.": "Stop negotiating with weakness. You already know the answer.",
+  "Five minutes of weakness is not worth the life you are building.": "Five minutes of weakness is not worth the life you are building.",
+  "You know exactly where giving in leads. Don't go back there.": "You know exactly where giving in leads. Don't go back there.",
+  "Nobody is coming to save you. Choose yourself.": "Nobody is coming to save you. Choose yourself.",
+  "You didn't come this far to hand your progress back.": "You didn't come this far to hand your progress back.",
+  "The urge is temporary. Regret lasts longer.": "The urge is temporary. Regret lasts longer.",
+  "You are not a slave to this craving. Act like it.": "You are not a slave to this craving. Act like it.",
+  "Your progress": "Your progress",
+  "Don't throw it away.": "Don't throw it away.",
+  "Remember why you started.": "Remember why you started.",
+  "What helps right now": "What helps right now",
 };
 
 export default en;

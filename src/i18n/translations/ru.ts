@@ -99,6 +99,20 @@ const ru: Partial<Dict> = {
   "Install the app for offline access and a full-screen experience.": "Установи приложение для быстрого доступа, полноэкранного режима и работы офлайн.",
   "Later": "Позже",
   "Open Safari → Share → Add to Home Screen.": "Открой Safari → «Поделиться» → «На экран „Домой“».",
+  "The urge doesn't run you.": "Желание тобой не управляет.",
+  "Five minutes of weakness is not worth what you are building.": "Пять минут слабости не стоят того, что ты строишь.",
+  "This craving is lying to you. Don't buy it.": "Это желание врёт тебе. Не покупайся.",
+  "Stop negotiating with weakness. You already know the answer.": "Хватит договариваться со слабостью. Ты уже знаешь ответ.",
+  "Five minutes of weakness is not worth the life you are building.": "Пять минут слабости не стоят той жизни, которую ты строишь.",
+  "You know exactly where giving in leads. Don't go back there.": "Ты прекрасно знаешь, чем всё закончится. Не возвращайся туда.",
+  "Nobody is coming to save you. Choose yourself.": "Никто не придёт тебя спасать. Выбери себя.",
+  "You didn't come this far to hand your progress back.": "Ты прошёл слишком большой путь, чтобы отдать его обратно.",
+  "The urge is temporary. Regret lasts longer.": "Желание временное. Сожаление — дольше.",
+  "You are not a slave to this craving. Act like it.": "Ты не раб этого желания. Веди себя как хозяин своей жизни.",
+  "Your progress": "Твой прогресс",
+  "Don't throw it away.": "Не отдавай это.",
+  "Remember why you started.": "Помни, ради чего ты начал.",
+  "What helps right now": "Что поможет прямо сейчас",
 };
 
 export default ru;

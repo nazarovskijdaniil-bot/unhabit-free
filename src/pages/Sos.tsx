@@ -1,38 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  ChevronRight,
   Droplets,
   Flame,
   Footprints,
   HeartPulse,
   MessageCircle,
-  Pause,
-  Play,
   RefreshCw,
-  RotateCcw,
   Sparkles,
   Wind,
+  Zap,
 } from 'lucide-react';
 import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
 import { formatCompact } from '../utils/format';
+import { resolveColor } from '../utils/colors';
+import { goalService } from '../services/goalService';
+import { BreathingModal } from '../components/BreathingModal';
 
 const QUOTES = [
-  "This craving will pass. You don't have to give in.",
-  'Every time you choose yourself, it gets easier.',
-  'You have already come too far to go back.',
-  'Your future self will thank you for this moment.',
+  "This craving is lying to you. Don't buy it.",
+  'Stop negotiating with weakness. You already know the answer.',
+  'Five minutes of weakness is not worth the life you are building.',
+  "You know exactly where giving in leads. Don't go back there.",
+  'Nobody is coming to save you. Choose yourself.',
+  "You didn't come this far to hand your progress back.",
+  'The urge is temporary. Regret lasts longer.',
+  'You are not a slave to this craving. Act like it.',
 ];
 
-const PHASE_MS = 4000;
-const CYCLE_MS = PHASE_MS * 4;
-
-const PHASES = [
-  { key: 'Inhale' },
-  { key: 'Hold' },
-  { key: 'Exhale' },
-  { key: 'Hold' },
-];
+const LAST_QUOTE_KEY = 'unhabit-last-motivation';
 
 const TIPS = [
   { key: 'Drink a glass of water.', Icon: Droplets },
@@ -40,86 +39,68 @@ const TIPS = [
   { key: 'Message someone you trust.', Icon: MessageCircle },
 ];
 
-const RING_RADIUS = 122;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+function readLastQuote(): number {
+  try {
+    const raw = sessionStorage.getItem(LAST_QUOTE_KEY);
+    return raw === null ? -1 : Number(raw);
+  } catch {
+    return -1;
+  }
+}
+
+function chooseQuote(exclude = -1): number {
+  let next = Math.floor(Math.random() * QUOTES.length);
+  while (next === exclude) next = Math.floor(Math.random() * QUOTES.length);
+  return next;
+}
+
+function rememberQuote(index: number) {
+  try {
+    sessionStorage.setItem(LAST_QUOTE_KEY, String(index));
+  } catch {
+    // Ignore unavailable storage.
+  }
+}
 
 export function Sos() {
   const { t } = useI18n();
   const habits = useDexieQuery(() => db.habits.toArray(), []) ?? [];
   const [now, setNow] = useState(() => Date.now());
-  const [quoteIndex, setQuoteIndex] = useState(() => Math.floor(Math.random() * QUOTES.length));
-  const breathingRef = useRef<HTMLElement>(null);
-
-  const [totalMs, setTotalMs] = useState(0);
-  const [running, setRunning] = useState(false);
-  const startedAt = useRef(0);
+  const [breathingOpen, setBreathingOpen] = useState(false);
+  const breatheButtonRef = useRef<HTMLButtonElement>(null);
+  const [quoteIndex, setQuoteIndex] = useState(() => {
+    const next = chooseQuote(readLastQuote());
+    rememberQuote(next);
+    return next;
+  });
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setInterval(() => {
-      setTotalMs(Math.max(0, Date.now() - startedAt.current));
-    }, 100);
-    return () => window.clearInterval(timer);
-  }, [running]);
+  const activeHabits = habits
+    .filter((habit) => !habit.archived && habit.startDate <= now)
+    .map((habit) => ({ ...habit, streakMs: now - habit.startDate }))
+    .sort((a, b) => b.streakMs - a.streakMs);
 
-  const bestMs = habits.reduce((best, habit) => {
-    if (habit.archived || habit.startDate > now) return best;
-    return Math.max(best, now - habit.startDate);
-  }, 0);
-
-  const hasStarted = totalMs > 0 || running;
-  const cycle = Math.floor(totalMs / CYCLE_MS);
-  const withinCycle = totalMs % CYCLE_MS;
-  const phaseIndex = Math.min(3, Math.floor(withinCycle / PHASE_MS));
-  const phaseElapsed = withinCycle - phaseIndex * PHASE_MS;
-  const progress = phaseElapsed / PHASE_MS;
-  const remainingMs = Math.max(0, PHASE_MS - phaseElapsed);
-  const phase = PHASES[phaseIndex];
-  const seconds = Math.max(1, Math.ceil(remainingMs / 1000));
-  const orbScale = !hasStarted
-    ? 0.9
-    : phaseIndex === 0
-      ? 0.82 + 0.3 * progress
-      : phaseIndex === 1
-        ? 1.12
-        : phaseIndex === 2
-          ? 1.12 - 0.3 * progress
-          : 0.82;
-
-  function startBreathing() {
-    startedAt.current = Date.now() - totalMs;
-    setRunning(true);
-  }
-
-  function toggleBreathing() {
-    if (running) {
-      setRunning(false);
-    } else {
-      startBreathing();
-    }
-  }
-
-  function resetBreathing() {
-    setRunning(false);
-    setTotalMs(0);
-  }
+  const top = activeHabits[0];
+  const topColor = top ? resolveColor(top.color) : null;
+  const topGoal = top ? goalService.goalsFor(top.streakMs / 86_400_000, top.goalDays) : null;
+  const others = activeHabits.slice(1, 5);
+  const reasons = activeHabits.filter((habit) => habit.description?.trim()).slice(0, 2);
 
   function pickAnotherQuote() {
     setQuoteIndex((current) => {
-      let next = current;
-      while (next === current) next = Math.floor(Math.random() * QUOTES.length);
+      const next = chooseQuote(current);
+      rememberQuote(next);
       return next;
     });
   }
 
-  function scrollToBreathing() {
-    breathingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (!running) startBreathing();
+  function closeBreathing() {
+    setBreathingOpen(false);
+    window.requestAnimationFrame(() => breatheButtonRef.current?.focus());
   }
 
   return (
@@ -131,26 +112,79 @@ export function Sos() {
           SOS
         </span>
         <h1 className="relative mt-3 max-w-lg font-brand text-2xl font-semibold tracking-tight sm:text-3xl">
-          {t('You are stronger than the urge.')}
+          {t("The urge doesn't run you.")}
         </h1>
         <p className="relative mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          {t('A craving is just a wave. Breathe through it and let it pass.')}
+          {t('Five minutes of weakness is not worth what you are building.')}
         </p>
         <div className="relative mt-5">
-          <button type="button" onClick={scrollToBreathing} className="btn-primary">
+          <button type="button" ref={breatheButtonRef} onClick={() => setBreathingOpen(true)} className="btn-primary">
             <Wind size={17} />
             {t('Breathe')}
           </button>
         </div>
       </section>
 
-      {bestMs > 60_000 && (
-        <div className="flex items-center gap-3 rounded-2xl border border-brand-400/25 bg-brand-400/10 px-4 py-3">
-          <Flame size={19} className="shrink-0 text-brand-700 dark:text-brand-300" />
-          <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
-            {t('You have already stayed strong for {value}.', { value: formatCompact(bestMs) })}
+      {top && topColor && topGoal && (
+        <section className="card p-4 sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-400/15 text-brand-700 dark:text-brand-300">
+              <Flame size={18} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="section-title">{t('Your progress')}</h2>
+            </div>
+          </div>
+
+          <p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            {t('You have already stayed strong for {value}.', { value: formatCompact(top.streakMs) })}
           </p>
-        </div>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <Link
+              to={`/habit/${top.id}`}
+              className="flex min-w-0 items-center gap-1 text-lg font-semibold tracking-tight transition hover:opacity-80"
+              style={{ color: topColor.bg }}
+            >
+              <span className="truncate">{top.name}</span>
+              <ChevronRight size={17} className="shrink-0 opacity-70" />
+            </Link>
+            <span className="shrink-0 rounded-full bg-rose-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-rose-600 dark:text-rose-300">
+              {t("Don't throw it away.")}
+            </span>
+          </div>
+
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full transition-[width] duration-500"
+              style={{ width: `${Math.min(100, Math.max(0, topGoal.percent))}%`, backgroundColor: topColor.bg }}
+            />
+          </div>
+          <div className="mt-1.5 text-[11px] text-slate-500">
+            {t('Next goal: {goal} · {percent}%', { goal: topGoal.next, percent: Math.round(topGoal.percent) })}
+          </div>
+
+          {others.length > 0 && (
+            <div className="mt-4 border-t border-slate-200/70 pt-3 dark:border-slate-800/70">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">{t('Current streak')}</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {others.map((habit) => {
+                  const color = resolveColor(habit.color);
+                  return (
+                    <Link
+                      key={habit.id}
+                      to={`/habit/${habit.id}`}
+                      className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-slate-200/70 bg-white/70 px-2.5 py-1 text-xs dark:border-slate-800/70 dark:bg-slate-900/50"
+                    >
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color.bg }} />
+                      <span className="max-w-[9rem] truncate font-medium" style={{ color: color.bg }}>{habit.name}</span>
+                      <span className="shrink-0 tabular-nums text-slate-400">{formatCompact(habit.streakMs)}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
       )}
 
       <section className="card p-5 sm:p-6">
@@ -171,96 +205,56 @@ export function Sos() {
           </button>
         </div>
 
-        <blockquote className="relative mt-5 ps-4 text-lg font-medium leading-relaxed tracking-tight text-slate-800 dark:text-slate-100">
-          <span aria-hidden="true" className="absolute -top-2 start-0 font-brand text-4xl leading-none text-brand-400/60">“</span>
-          {t(QUOTES[quoteIndex])}
-        </blockquote>
+        <div className="relative mt-5 overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-50/80 p-4 dark:border-slate-800/70 dark:bg-slate-950/40">
+          <span aria-hidden="true" className="absolute -top-2 start-2 font-brand text-5xl leading-none text-brand-400/50">“</span>
+          <blockquote className="relative pt-3 text-lg font-medium leading-relaxed tracking-tight text-slate-800 dark:text-slate-100">
+            {t(QUOTES[quoteIndex])}
+          </blockquote>
+        </div>
 
-        <div className="mt-6 grid gap-2 sm:grid-cols-3">
-          {TIPS.map((tip) => (
-            <div key={tip.key} className="flex items-center gap-2.5 rounded-2xl bg-slate-50/90 px-3 py-2.5 dark:bg-slate-950/40">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-700 shadow-sm dark:bg-slate-900 dark:text-brand-300">
-                <tip.Icon size={15} />
-              </span>
-              <span className="text-xs font-medium leading-snug text-slate-600 dark:text-slate-300">{t(tip.key)}</span>
+        {reasons.length > 0 && (
+          <div className="mt-5">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+              <HeartPulse size={13} />
+              {t('Remember why you started.')}
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section ref={breathingRef} className="card p-5 sm:p-6">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-400/15 text-teal-700 dark:text-teal-300">
-            <Wind size={18} />
-          </span>
-          <div>
-            <h2 className="section-title">{t('Breathing practice')}</h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {t('Box breathing: inhale 4 s, hold 4 s, exhale 4 s, hold 4 s.')}
-            </p>
-          </div>
-        </div>
-
-        <div className="relative mx-auto mt-2 flex aspect-square w-full max-w-[270px] items-center justify-center">
-          <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-brand-400/10 blur-3xl" />
-          <svg viewBox="0 0 260 260" className="pointer-events-none absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-            <circle cx="130" cy="130" r={RING_RADIUS} fill="none" stroke="currentColor" strokeWidth="2" className="text-slate-200 dark:text-slate-800" />
-            <circle
-              cx="130"
-              cy="130"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="var(--color-brand-400)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={RING_CIRCUMFERENCE * (1 - progress)}
-              className="transition-[stroke-dashoffset] duration-100 ease-linear"
-            />
-          </svg>
-
-          <div
-            className="relative z-10 flex h-48 w-48 flex-col items-center justify-center rounded-full text-slate-950 shadow-[0_0_70px_-14px_rgba(163,255,18,0.8)] will-change-transform"
-            style={{
-              background: 'radial-gradient(circle at 35% 25%, #d4ff85, #a3ff12 45%, #73bd00)',
-              transform: `scale(${orbScale})`,
-              transition: 'transform 120ms linear',
-            }}
-          >
-            {hasStarted ? (
-              <>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-900/60">{t(phase.key)}</span>
-                <span className="mt-1 text-5xl font-semibold leading-none tabular-nums">{seconds}</span>
-              </>
-            ) : (
-              <>
-                <Wind size={30} className="text-slate-900/70" />
-                <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-900/60">{t('Breathe')}</span>
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="sr-only" aria-live="polite">
-          {hasStarted ? t(phase.key) : ''}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" onClick={toggleBreathing} className="btn-primary min-w-[8.5rem]">
-            {running ? <Pause size={16} /> : <Play size={16} />}
-            {running ? t('Pause') : hasStarted ? t('Resume') : t('Start')}
-          </button>
-          <button type="button" onClick={resetBreathing} className="btn-secondary">
-            <RotateCcw size={16} />
-            {t('Reset')}
-          </button>
-        </div>
-        {hasStarted && (
-          <div className="mt-2 text-center text-[11px] font-medium text-slate-400">
-            {t('Cycles: {count}', { count: cycle })}
+            <div className="mt-2 grid gap-2">
+              {reasons.map((habit) => {
+                const color = resolveColor(habit.color);
+                return (
+                  <div key={habit.id} className="rounded-2xl border border-slate-200/70 bg-white/60 p-3 dark:border-slate-800/70 dark:bg-slate-900/40">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      “{habit.description}”
+                    </p>
+                    <div className="mt-1.5 text-[11px] font-semibold" style={{ color: color.bg }}>
+                      {habit.name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
+
+        <div className="mt-5 border-t border-slate-200/70 pt-4 dark:border-slate-800/70">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <Zap size={13} />
+            {t('What helps right now')}
+          </div>
+          <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            {TIPS.map((tip) => (
+              <div key={tip.key} className="flex items-center gap-2.5 rounded-2xl bg-slate-50/90 px-3 py-2.5 dark:bg-slate-950/40">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-700 shadow-sm dark:bg-slate-900 dark:text-brand-300">
+                  <tip.Icon size={15} />
+                </span>
+                <span className="text-xs font-medium leading-snug text-slate-600 dark:text-slate-300">{t(tip.key)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
+
+      {breathingOpen && <BreathingModal onClose={closeBreathing} />}
     </div>
   );
 }
