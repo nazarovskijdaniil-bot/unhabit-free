@@ -90,7 +90,7 @@ const ru: Partial<Dict> = {
   "Breathing practice": "Дыхательная практика",
   "Box breathing: inhale 4 s, hold 4 s, exhale 4 s, hold 4 s.": "Квадратное дыхание: вдох 4 с — задержка 4 с — выдох 4 с — задержка 4 с.",
   "Inhale": "Вдох", "Hold": "Задержка", "Exhale": "Выдох",
-  "Pause": "Пауза", "Resume": "Продолжить", "Reset": "Сброс",
+  "Pause": "Пауза", "Resume": "Продолжить", "Reset": "Сброс", "Get ready": "Приготовься",
   "Cycles: {count}": "Циклов: {count}",
   "Drink a glass of water.": "Выпей стакан воды.",
   "Step outside for five minutes.": "Выйди на улицу на пять минут.",

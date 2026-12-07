@@ -224,6 +224,16 @@ button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
   .picker-panel, .picker-backdrop { animation: none; }
 }
 
+@keyframes breathing-phase-pulse {
+  0% { opacity: 0; transform: scale(0.86); }
+  35% { opacity: 0.28; }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+.breathing-pulse { opacity: 0; animation: breathing-phase-pulse 650ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .breathing-pulse { animation: none; }
+}
+
 @layer components {
   .card {
     @apply rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/55;

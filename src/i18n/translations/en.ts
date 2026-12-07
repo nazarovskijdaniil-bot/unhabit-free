@@ -91,7 +91,7 @@ const en: Partial<Dict> = {
   "Breathing practice": "Breathing practice",
   "Box breathing: inhale 4 s, hold 4 s, exhale 4 s, hold 4 s.": "Box breathing: inhale 4 s, hold 4 s, exhale 4 s, hold 4 s.",
   "Inhale": "Inhale", "Hold": "Hold", "Exhale": "Exhale",
-  "Pause": "Pause", "Resume": "Resume", "Reset": "Reset",
+  "Pause": "Pause", "Resume": "Resume", "Reset": "Reset", "Get ready": "Get ready",
   "Cycles: {count}": "Cycles: {count}",
   "Drink a glass of water.": "Drink a glass of water.",
   "Step outside for five minutes.": "Step outside for five minutes.",
