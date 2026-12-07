@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
-import { Home, BarChart3, Settings, Archive, Plus, History as HistoryIcon } from 'lucide-react';
+import { Home, BarChart3, Settings, Archive, Plus, History as HistoryIcon, HeartPulse } from 'lucide-react';
 import { useI18n } from '../hooks/useI18n';
+import { InstallPromptModal } from './InstallPromptModal';
 
 const desktopItems = [
   { to: '/', icon: Home, label: 'Home' },
+  { to: '/sos', icon: HeartPulse, label: 'SOS' },
   { to: '/history', icon: HistoryIcon, label: 'History' },
   { to: '/stats', icon: BarChart3, label: 'Stats' },
   { to: '/archive', icon: Archive, label: 'Archive' },
@@ -13,6 +15,7 @@ const desktopItems = [
 
 const mobileItems = [
   { to: '/', icon: Home, label: 'Home' },
+  { to: '/sos', icon: HeartPulse, label: 'SOS' },
   { to: '/history', icon: HistoryIcon, label: 'History' },
   { to: '/stats', icon: BarChart3, label: 'Stats' },
   { to: '/archive', icon: Archive, label: 'Archive' },
@@ -108,6 +111,8 @@ export function Layout() {
           <Outlet />
         </div>
       </main>
+
+      <InstallPromptModal enabled={location.pathname === '/'} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
+import { InstallPromptProvider } from '../hooks/useInstallPrompt';
 import { ensureSettings } from '../database/db';
 import { useAppStore } from '../store/appStore';
 import { Layout } from '../components/Layout';
@@ -13,6 +14,7 @@ import { Archive } from '../pages/Archive';
 import { History } from '../pages/History';
 import { Stats } from '../pages/Stats';
 import { Settings } from '../pages/Settings';
+import { Sos } from '../pages/Sos';
 
 export default function App() {
   useTheme();
@@ -68,21 +70,24 @@ export default function App() {
     };
   }, []);
   return (
-    <BrowserRouter basename={basename}>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="new" element={<CreateHabit />} />
-          <Route path="habit/:id" element={<HabitDetail />} />
-          <Route path="habit/:id/edit" element={<EditHabit />} />
-          <Route path="habit/:id/note" element={<AddNote />} />
-          <Route path="archive" element={<Archive />} />
-          <Route path="history" element={<History />} />
-          <Route path="stats" element={<Stats />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <InstallPromptProvider>
+      <BrowserRouter basename={basename}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="new" element={<CreateHabit />} />
+            <Route path="sos" element={<Sos />} />
+            <Route path="habit/:id" element={<HabitDetail />} />
+            <Route path="habit/:id/edit" element={<EditHabit />} />
+            <Route path="habit/:id/note" element={<AddNote />} />
+            <Route path="archive" element={<Archive />} />
+            <Route path="history" element={<History />} />
+            <Route path="stats" element={<Stats />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </InstallPromptProvider>
   );
 }
