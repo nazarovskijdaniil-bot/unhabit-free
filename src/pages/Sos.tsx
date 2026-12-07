@@ -20,15 +20,12 @@ import { resolveColor } from '../utils/colors';
 import { goalService } from '../services/goalService';
 import { BreathingModal } from '../components/BreathingModal';
 
-const QUOTES = [
-  "This craving is lying to you. Don't buy it.",
-  'Stop negotiating with weakness. You already know the answer.',
-  'Five minutes of weakness is not worth the life you are building.',
-  "You know exactly where giving in leads. Don't go back there.",
-  'Nobody is coming to save you. Choose yourself.',
-  "You didn't come this far to hand your progress back.",
-  'The urge is temporary. Regret lasts longer.',
-  'You are not a slave to this craving. Act like it.',
+const MOTIVATIONS = [
+  { title: 'sos.m1.title', body: 'sos.m1.body' },
+  { title: 'sos.m2.title', body: 'sos.m2.body' },
+  { title: 'sos.m3.title', body: 'sos.m3.body' },
+  { title: 'sos.m4.title', body: 'sos.m4.body' },
+  { title: 'sos.m5.title', body: 'sos.m5.body' },
 ];
 
 const LAST_QUOTE_KEY = 'unhabit-last-motivation';
@@ -49,8 +46,8 @@ function readLastQuote(): number {
 }
 
 function chooseQuote(exclude = -1): number {
-  let next = Math.floor(Math.random() * QUOTES.length);
-  while (next === exclude) next = Math.floor(Math.random() * QUOTES.length);
+  let next = Math.floor(Math.random() * MOTIVATIONS.length);
+  while (next === exclude) next = Math.floor(Math.random() * MOTIVATIONS.length);
   return next;
 }
 
@@ -89,6 +86,7 @@ export function Sos() {
   const topGoal = top ? goalService.goalsFor(top.streakMs / 86_400_000, top.goalDays) : null;
   const others = activeHabits.slice(1, 5);
   const reasons = activeHabits.filter((habit) => habit.description?.trim()).slice(0, 2);
+  const motivation = MOTIVATIONS[quoteIndex];
 
   function pickAnotherQuote() {
     setQuoteIndex((current) => {
@@ -207,9 +205,14 @@ export function Sos() {
 
         <div className="relative mt-5 overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-50/80 p-4 dark:border-slate-800/70 dark:bg-slate-950/40">
           <span aria-hidden="true" className="absolute -top-2 start-2 font-brand text-5xl leading-none text-brand-400/50">“</span>
-          <blockquote className="relative pt-3 text-lg font-medium leading-relaxed tracking-tight text-slate-800 dark:text-slate-100">
-            {t(QUOTES[quoteIndex])}
-          </blockquote>
+          <div key={quoteIndex} className="quote-enter relative pt-3">
+            <h3 className="font-brand text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white">
+              {t(motivation.title)}
+            </h3>
+            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {t(motivation.body)}
+            </p>
+          </div>
         </div>
 
         {reasons.length > 0 && (

@@ -80,14 +80,14 @@ export function InstallPromptModal({ enabled }: InstallPromptModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-slate-950/50 p-4 backdrop-blur-sm sm:items-center"
+      className="modal-backdrop fixed inset-0 z-[60] flex items-end justify-center bg-slate-950/50 p-4 backdrop-blur-sm sm:items-center"
       onClick={dismiss}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="install-prompt-title"
-        className="relative w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_90px_-30px_rgba(7,12,8,0.6)] dark:border-slate-800/80 dark:bg-slate-900"
+        className="modal-card relative w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_90px_-30px_rgba(7,12,8,0.6)] dark:border-slate-800/80 dark:bg-slate-900"
         onClick={(event) => event.stopPropagation()}
       >
         <button

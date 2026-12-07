@@ -114,6 +114,16 @@ const en: Partial<Dict> = {
   "Don't throw it away.": "Don't throw it away.",
   "Remember why you started.": "Remember why you started.",
   "What helps right now": "What helps right now",
+  "sos.m1.title": "You don't want to relapse. You want to escape the pressure.",
+  "sos.m1.body": "The craving feels loud right now, but it is not the voice of your real life. It is a habit that knows exactly where you hurt and aims straight for it. It promises fifteen minutes of relief and takes your morning, your self-respect, and your belief in your own word.\n\nYou already know this story by heart: a moment of weakness, a short high, then the emptiness and the promise of \"next time for sure\". There is no next time. Stay in this moment. Drink water, get some air, take fifty breaths. Let the wave pass.\n\nYou do not have to obey every urge that shows up in your head.",
+  "sos.m2.title": "Weakness does not disappear. It grows while you feed it.",
+  "sos.m2.body": "Every time you give in, you are not \"relaxing\". You are teaching your brain that any tension can be solved the old way. That is how the habit gets stronger than you.\n\nBut it works the other way too: every time you hold on, you take power away from it. You do not need to be a hero for the rest of your life. You need to win this evening. This hour. These five minutes.\n\nYou have already held on for so long. Do not trade it for a minute of cheap pleasure.",
+  "sos.m3.title": "You are not \"just tired\". You are looking for an excuse.",
+  "sos.m3.body": "Tiredness, stress, loneliness — these are not permission to destroy yourself. They are signals that you need rest, support, or a conversation, not the old poison.\n\nIf you relapse now, the problem will not disappear. You will just add shame and another cycle to it. Do something else: splash cold water on your face, go for a walk, message someone who believes in you. Make one honest choice right now.\n\nA year from now, you will look back at this moment and thank yourself — or you will be standing in the same place again. The choice is yours.",
+  "sos.m4.title": "Your future is built from moments like this.",
+  "sos.m4.body": "You will not become a different person tomorrow. You become one today — when the urge pulls you back and you choose to stay. This moment is uncomfortable, but it is deciding who you are: someone who keeps their word, or someone who always finds a reason to give up.\n\nGive yourself ten minutes. Do not decide anything at the peak of a craving. When the wave recedes, you will see: you did not need the old way. You just needed to outlast it.\n\nAnd you can.",
+  "sos.m5.title": "You are stronger than the loudest voice in your head.",
+  "sos.m5.body": "The craving knows how to shout. It will tell you that one time will not change anything, that you deserve it, that you will start again tomorrow. Every word is a lie.\n\nOne time matters. Every time matters. You already know how these deals end. Stop negotiating with the thing that destroys you.\n\nStand up, drink water, breathe deeply, and wait it out. You do not owe the craving an explanation. Just do not do it.",
 };
 
 export default en;

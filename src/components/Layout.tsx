@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Home, BarChart3, Settings, Archive, Plus, History as HistoryIcon, HeartPulse } from 'lucide-react';
 import { useI18n } from '../hooks/useI18n';
 import { InstallPromptModal } from './InstallPromptModal';
@@ -25,7 +25,7 @@ const mobileItems = [
 export function Layout() {
   const { t } = useI18n();
   const location = useLocation();
-  const isCreatePage = !!useMatch('/new');
+  const isHomePage = location.pathname === '/';
   const scrollRef = useRef<HTMLElement>(null);
   const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
 
@@ -67,11 +67,13 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="p-3">
-          <NavLink to="/new" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-brand-400 text-slate-950 font-semibold hover:bg-brand-300 transition shadow-[0_0_30px_-12px_rgba(163,255,18,0.8)]">
-            <Plus size={18} strokeWidth={2.5} /> {t('New Habit')}
-          </NavLink>
-        </div>
+        {isHomePage && (
+          <div className="p-3">
+            <NavLink to="/new" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-brand-400 text-slate-950 font-semibold hover:bg-brand-300 transition shadow-[0_0_30px_-12px_rgba(163,255,18,0.8)]">
+              <Plus size={18} strokeWidth={2.5} /> {t('New Habit')}
+            </NavLink>
+          </div>
+        )}
       </aside>
 
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/92 dark:bg-slate-950/92 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 safe-bottom">
@@ -97,8 +99,8 @@ export function Layout() {
         </div>
       </nav>
 
-      {!isCreatePage && (
-        <NavLink to="/new" aria-label={t('New Habit')} className="lg:hidden fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 z-30 w-12 h-12 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center shadow-[0_0_32px_-8px_rgba(163,255,18,0.8)]">
+      {isHomePage && (
+        <NavLink to="/new" aria-label={t('New Habit')} className="lg:hidden fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 z-30 w-12 h-12 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center shadow-[0_0_32px_-8px_rgba(163,255,18,0.8)] transition-transform active:scale-90">
           <Plus size={22} strokeWidth={2.6} />
         </NavLink>
       )}
@@ -107,7 +109,7 @@ export function Layout() {
         ref={scrollRef}
         className="app-scroll h-full overflow-y-auto overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))] lg:ms-60 lg:pb-6"
       >
-        <div className="max-w-5xl mx-auto px-4 pt-6 lg:px-8">
+        <div key={location.pathname} className="page-enter max-w-5xl mx-auto px-4 pt-6 lg:px-8">
           <Outlet />
         </div>
       </main>

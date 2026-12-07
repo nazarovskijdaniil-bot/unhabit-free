@@ -234,6 +234,46 @@ button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
   .breathing-pulse { animation: none; }
 }
 
+/* Fast, subtle motion system */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes quote-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.modal-backdrop { animation: modal-fade 150ms ease-out both; }
+.modal-card { animation: modal-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.quote-enter { animation: quote-enter 160ms ease-out both; }
+
+.btn-primary:not(:disabled):active,
+.btn-secondary:not(:disabled):active,
+.btn-danger:not(:disabled):active {
+  transform: scale(0.975);
+}
+.card-hover:active {
+  transform: translateY(0) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .modal-backdrop, .modal-card, .quote-enter {
+    animation: none;
+  }
+  .btn-primary, .btn-secondary, .btn-danger, .card-hover {
+    transition: none;
+  }
+}
+
 @layer components {
   .card {
     @apply rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/55;

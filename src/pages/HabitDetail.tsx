@@ -199,8 +199,8 @@ function RelapseModal({ habitId, onClose }: { habitId: string; onClose: () => vo
     onClose();
   }
   return (
-    <div className="fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-2xl rounded-2xl p-5 w-full max-w-md space-y-3" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-backdrop fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="modal-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-2xl rounded-2xl p-5 w-full max-w-md space-y-3" onClick={(e) => e.stopPropagation()}>
         <h3 className="text-lg font-semibold">{t('Register Relapse')}</h3>
         <form onSubmit={submit} className="space-y-3">
           <div>

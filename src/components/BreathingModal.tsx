@@ -118,7 +118,7 @@ export function BreathingModal({ onClose }: BreathingModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[55] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md"
+      className="modal-backdrop fixed inset-0 z-[55] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md"
       onClick={onClose}
     >
       <div
@@ -127,7 +127,7 @@ export function BreathingModal({ onClose }: BreathingModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="breathing-modal-title"
-        className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_100px_-30px_rgba(7,12,8,0.7)] outline-none dark:border-slate-800/80 dark:bg-slate-950 sm:p-6"
+        className="modal-card relative max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_100px_-30px_rgba(7,12,8,0.7)] outline-none dark:border-slate-800/80 dark:bg-slate-950 sm:p-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="pointer-events-none absolute -top-24 start-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-brand-400/15 blur-3xl" />
