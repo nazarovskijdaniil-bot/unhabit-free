@@ -79,6 +79,7 @@ const uk: Partial<Dict> = {
   "Today": "Сьогодні", "Now": "Зараз", "Done": "Готово", "Time": "Час",
   "Hours": "Години", "Minutes": "Хвилини",
   "Previous month": "Попередній місяць", "Next month": "Наступний місяць",
+  "Custom color": "Власний колір",
 };
 
 export default uk;

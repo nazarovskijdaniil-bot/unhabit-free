@@ -79,6 +79,7 @@ const ar: Partial<Dict> = {
   "Today": "اليوم", "Now": "الآن", "Done": "تم", "Time": "الوقت",
   "Hours": "الساعات", "Minutes": "الدقائق",
   "Previous month": "الشهر السابق", "Next month": "الشهر التالي",
+  "Custom color": "لون مخصص",
 };
 
 export default ar;

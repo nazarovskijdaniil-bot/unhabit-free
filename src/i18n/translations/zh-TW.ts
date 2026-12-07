@@ -79,6 +79,7 @@ const zhTW: Partial<Dict> = {
   "Today": "今天", "Now": "現在", "Done": "完成", "Time": "時間",
   "Hours": "小時", "Minutes": "分鐘",
   "Previous month": "上個月", "Next month": "下個月",
+  "Custom color": "自訂顏色",
 };
 
 export default zhTW;

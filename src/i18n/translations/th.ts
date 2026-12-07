@@ -79,6 +79,7 @@ const th: Partial<Dict> = {
   "Today": "วันนี้", "Now": "ตอนนี้", "Done": "เสร็จสิ้น", "Time": "เวลา",
   "Hours": "ชั่วโมง", "Minutes": "นาที",
   "Previous month": "เดือนก่อนหน้า", "Next month": "เดือนถัดไป",
+  "Custom color": "สีกำหนดเอง",
 };
 
 export default th;

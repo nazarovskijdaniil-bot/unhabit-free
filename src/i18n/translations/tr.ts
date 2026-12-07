@@ -79,6 +79,7 @@ const tr: Partial<Dict> = {
   "Today": "Bugün", "Now": "Şimdi", "Done": "Tamam", "Time": "Saat",
   "Hours": "Saat", "Minutes": "Dakika",
   "Previous month": "Önceki ay", "Next month": "Sonraki ay",
+  "Custom color": "Özel renk",
 };
 
 export default tr;

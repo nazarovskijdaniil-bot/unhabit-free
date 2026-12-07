@@ -79,6 +79,7 @@ const ja: Partial<Dict> = {
   "Today": "今日", "Now": "現在", "Done": "完了", "Time": "時刻",
   "Hours": "時", "Minutes": "分",
   "Previous month": "前の月", "Next month": "次の月",
+  "Custom color": "カスタムカラー",
 };
 
 export default ja;

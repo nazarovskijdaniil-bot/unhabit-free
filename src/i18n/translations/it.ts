@@ -79,6 +79,7 @@ const it: Partial<Dict> = {
   "Today": "Oggi", "Now": "Ora", "Done": "Fatto", "Time": "Ora",
   "Hours": "Ore", "Minutes": "Minuti",
   "Previous month": "Mese precedente", "Next month": "Mese successivo",
+  "Custom color": "Colore personalizzato",
 };
 
 export default it;

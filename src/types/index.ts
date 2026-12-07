@@ -1,8 +1,12 @@
-export type HabitColor =
+export type HabitColorPreset =
   | 'red' | 'orange' | 'amber' | 'yellow' | 'lime' | 'green'
   | 'teal' | 'cyan' | 'blue' | 'indigo' | 'violet' | 'pink' | 'rose' | 'slate';
 
+/** A preset name or any valid #RRGGBB colour chosen by the user. */
+export type HabitColor = HabitColorPreset | `#${string}`;
+
 export type HabitIcon =
+  | 'brand'
   | 'cigarette' | 'wine' | 'coffee' | 'gamepad' | 'smartphone' | 'candy'
   | 'dice' | 'tv' | 'pill' | 'shopping' | 'chat' | 'heart' | 'brain' | 'bolt';
 

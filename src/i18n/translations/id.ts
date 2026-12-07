@@ -79,6 +79,7 @@ const id: Partial<Dict> = {
   "Today": "Hari ini", "Now": "Sekarang", "Done": "Selesai", "Time": "Waktu",
   "Hours": "Jam", "Minutes": "Menit",
   "Previous month": "Bulan sebelumnya", "Next month": "Bulan berikutnya",
+  "Custom color": "Warna khusus",
 };
 
 export default id;

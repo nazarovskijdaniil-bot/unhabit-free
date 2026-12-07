@@ -79,6 +79,7 @@ const he: Partial<Dict> = {
   "Today": "היום", "Now": "עכשיו", "Done": "סיום", "Time": "שעה",
   "Hours": "שעות", "Minutes": "דקות",
   "Previous month": "החודש הקודם", "Next month": "החודש הבא",
+  "Custom color": "צבע מותאם",
 };
 
 export default he;

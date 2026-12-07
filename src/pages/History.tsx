@@ -3,7 +3,7 @@ import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
 import { formatCompact } from '../utils/format';
-import { COLOR_MAP } from '../utils/colors';
+import { resolveColor } from '../utils/colors';
 import { habitSymbol } from '../utils/habitSymbol';
 import { Link } from 'react-router-dom';
 
@@ -33,18 +33,18 @@ export function History() {
     <div className="space-y-4">
       <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('History')}</h1>
       <div className="flex flex-wrap gap-2">
-        <select value={habitId} onChange={(e) => setHabitId(e.target.value)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400">
+        <select value={habitId} onChange={(e) => setHabitId(e.target.value)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none">
           <option value="all">{t('All habits')}</option>
           {habits.map((h) => <option key={h.id} value={h.id}>{habitSymbol(h)} {h.name}</option>)}
         </select>
-        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400">
+        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none">
           <option value="all">{t('All events')}</option>
           <option value="relapse">{t('Relapses')}</option>
           <option value="note">{t('Notes')}</option>
           <option value="record">{t('Records')}</option>
           <option value="start">{t('Starts')}</option>
         </select>
-        <select value={sort} onChange={(e) => setSort(e.target.value as any)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400">
+        <select value={sort} onChange={(e) => setSort(e.target.value as any)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none">
           <option value="newest">{t('Newest first')}</option>
           <option value="oldest">{t('Oldest first')}</option>
         </select>
@@ -59,7 +59,7 @@ export function History() {
             <Link key={e.id} to={`/habit/${e.habitId}`} className="block card p-3 text-sm hover:shadow-sm">
               <div className="flex justify-between items-center gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: h ? COLOR_MAP[h.color].bg : '#94a3b8' }} />
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: h ? resolveColor(h.color).bg : '#94a3b8' }} />
                   <span className="font-medium">{typeLabel(e.type)}</span>
                   <span className="text-slate-500">· {h ? `${habitSymbol(h)} ${h.name}` : t('Unknown')}</span>
                 </div>

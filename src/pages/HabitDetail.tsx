@@ -3,11 +3,11 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
-import { COLOR_MAP } from '../utils/colors';
+import { resolveColor } from '../utils/colors';
 import { formatDuration, pad, formatCompact } from '../utils/format';
-import { habitSymbol, symbolTextClass } from '../utils/habitSymbol';
 import { ProgressRing } from '../components/ProgressRing';
 import { HabitTimer } from '../components/HabitTimer';
+import { HabitGlyph } from '../components/HabitGlyph';
 import { DateTimePicker } from '../components/DateTimePicker';
 import { goalService } from '../services/goalService';
 import { statisticsService } from '../services/statisticsService';
@@ -58,7 +58,7 @@ export function HabitDetail() {
 
   if (!habit) return <div className="text-center py-16">{t('Loading...')}</div>;
 
-  const c = COLOR_MAP[habit.color];
+  const c = resolveColor(habit.color);
   const future = habit.startDate > now;
   const streakMs = future ? 0 : now - habit.startDate;
   const d = formatDuration(streakMs);
@@ -78,9 +78,7 @@ export function HabitDetail() {
       )}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3">
-          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold ${symbolTextClass(habitSymbol(habit), true)}`} style={{ backgroundColor: c.bg }}>
-            {habitSymbol(habit)}
-          </div>
+          <HabitGlyph habit={habit} className="w-12 h-12 rounded-2xl" large />
           <div>
             <h1 className="font-brand text-2xl font-semibold tracking-tight">{habit.name}</h1>
             {habit.description && <p className="text-sm text-slate-500">{habit.description}</p>}

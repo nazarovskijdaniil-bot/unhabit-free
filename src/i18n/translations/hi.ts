@@ -79,6 +79,7 @@ const hi: Partial<Dict> = {
   "Today": "आज", "Now": "अभी", "Done": "हो गया", "Time": "समय",
   "Hours": "घंटे", "Minutes": "मिनट",
   "Previous month": "पिछला महीना", "Next month": "अगला महीना",
+  "Custom color": "कस्टम रंग",
 };
 
 export default hi;

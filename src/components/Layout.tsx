@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
 import { Home, BarChart3, Settings, Archive, Plus, History as HistoryIcon } from 'lucide-react';
 import { useI18n } from '../hooks/useI18n';
 
@@ -22,6 +22,7 @@ const mobileItems = [
 export function Layout() {
   const { t } = useI18n();
   const location = useLocation();
+  const isCreatePage = !!useMatch('/new');
   const scrollRef = useRef<HTMLElement>(null);
   const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
 
@@ -93,9 +94,11 @@ export function Layout() {
         </div>
       </nav>
 
-      <NavLink to="/new" aria-label={t('New Habit')} className="lg:hidden fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 z-30 w-12 h-12 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center shadow-[0_0_32px_-8px_rgba(163,255,18,0.8)]">
-        <Plus size={22} strokeWidth={2.6} />
-      </NavLink>
+      {!isCreatePage && (
+        <NavLink to="/new" aria-label={t('New Habit')} className="lg:hidden fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 z-30 w-12 h-12 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center shadow-[0_0_32px_-8px_rgba(163,255,18,0.8)]">
+          <Plus size={22} strokeWidth={2.6} />
+        </NavLink>
+      )}
 
       <main
         ref={scrollRef}

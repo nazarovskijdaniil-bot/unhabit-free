@@ -79,6 +79,7 @@ const vi: Partial<Dict> = {
   "Today": "Hôm nay", "Now": "Bây giờ", "Done": "Xong", "Time": "Thời gian",
   "Hours": "Giờ", "Minutes": "Phút",
   "Previous month": "Tháng trước", "Next month": "Tháng sau",
+  "Custom color": "Màu tùy chỉnh",
 };
 
 export default vi;

@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { habitService } from '../services/habitService';
 import { useI18n } from '../hooks/useI18n';
-import { COLOR_LIST, COLOR_MAP } from '../utils/colors';
-import { ICON_EMOJI, normalizeSymbol } from '../utils/habitSymbol';
+import { resolveColor } from '../utils/colors';
+import { ICON_EMOJI, normalizeSymbol, symbolTextClass } from '../utils/habitSymbol';
 import { DateTimePicker } from '../components/DateTimePicker';
+import { HabitColorPicker } from '../components/HabitColorPicker';
 import type { HabitColor, HabitIcon } from '../types';
 
 export function CreateHabit() {
@@ -12,11 +13,13 @@ export function CreateHabit() {
   const nav = useNavigate();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [icon] = useState<HabitIcon>('heart');
+  const icon: HabitIcon = 'brand';
   const [symbol, setSymbol] = useState('');
   const [color, setColor] = useState<HabitColor>('lime');
   const [startDate, setStartDate] = useState(() => Date.now());
   const [goalDays, setGoalDays] = useState('');
+  const palette = resolveColor(color);
+  const brandIcon = `${import.meta.env.BASE_URL}brand-icon.png`;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -38,35 +41,68 @@ export function CreateHabit() {
   return (
     <form onSubmit={submit} className="space-y-5 max-w-xl">
       <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('New Habit')}</h1>
-      <div>
-        <label className="label">{t('Name')}</label>
-        <div className="flex items-center gap-3">
-          <div className="relative w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center overflow-hidden text-2xl text-white" style={{ backgroundColor: COLOR_MAP[color].bg }}>
+
+      <div className="flex items-start gap-3">
+        <div className="shrink-0">
+          <label className="label">{t('Icon')}</label>
+          <div
+            className="group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl text-2xl"
+            style={{ backgroundColor: palette.bg, color: palette.text }}
+          >
+            {!symbol && icon === 'brand' && (
+              <img
+                src={brandIcon}
+                alt=""
+                draggable={false}
+                className="pointer-events-none absolute inset-0 m-auto h-[70%] w-[70%] rounded-[28%] object-cover shadow-sm ring-1 ring-black/10 transition-opacity duration-200 group-focus-within:opacity-30 dark:ring-white/20"
+              />
+            )}
+            {!symbol && icon !== 'brand' && (
+              <span className={`pointer-events-none absolute inset-0 flex items-center justify-center opacity-60 ${symbolTextClass(ICON_EMOJI[icon], true)}`}>
+                {ICON_EMOJI[icon]}
+              </span>
+            )}
             <input
               aria-label={t('Icon')}
               value={symbol}
-              onChange={(e) => setSymbol(e.target.value)}
+              onChange={(event) => setSymbol(normalizeSymbol(event.target.value))}
               onBlur={() => setSymbol(normalizeSymbol(symbol))}
-              maxLength={16}
-              placeholder={ICON_EMOJI[icon]}
-              className="w-full h-full bg-transparent px-0 text-center text-2xl text-white outline-none placeholder:text-white/60"
+              autoComplete="off"
+              spellCheck={false}
+              className={`absolute inset-0 z-10 h-full w-full bg-transparent text-center outline-none ${symbol ? symbolTextClass(symbol, true) : 'text-2xl'}`}
+              style={{ color: palette.text }}
             />
+            <span className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-inset ring-white/70 opacity-0 transition-opacity group-focus-within:opacity-100" />
           </div>
-          <input aria-label={t('Habit name')} value={name} onChange={(e) => setName(e.target.value)} required className="field flex-1" placeholder={t("I'm starting a new life without...")} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <label className="label">{t('Name')}</label>
+          <input
+            aria-label={t('Habit name')}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+            className="field min-h-14"
+            placeholder={t("I'm starting a new life without...")}
+          />
         </div>
       </div>
+
       <div>
         <label className="label">{t('Description')}</label>
         <textarea aria-label={t('Habit description')} value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="field" />
       </div>
+
       <div>
-        <label className="label">{t('Color')}</label>
-        <div className="flex flex-wrap gap-2">
-          {COLOR_LIST.map((c) => (
-            <button type="button" key={c} onClick={() => setColor(c)} className={`w-8 h-8 rounded-full border-2 ${color === c ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'}`} style={{ backgroundColor: COLOR_MAP[c].bg }} />
-          ))}
+        <div className="flex items-baseline justify-between gap-3">
+          <label className="label mb-0">{t('Color')}</label>
+          <span className="font-mono text-[11px] uppercase tracking-wide text-slate-400">{palette.bg}</span>
+        </div>
+        <div className="mt-2">
+          <HabitColorPicker value={color} onChange={setColor} />
         </div>
       </div>
+
       <div>
         <label className="label">{t('My new life begins on')}</label>
         <DateTimePicker value={startDate} onChange={setStartDate} ariaLabel={t('Start date')} />
@@ -76,7 +112,7 @@ export function CreateHabit() {
         <input aria-label={t('Custom goal days')} type="number" value={goalDays} onChange={(e) => setGoalDays(e.target.value)} min={1} className="field" placeholder={t('Leave empty for automatic goals')} />
       </div>
       <div className="flex gap-2">
-        <button type="submit" className="btn-primary">{t('Start')}</button>
+        <button type="submit" className="btn-primary">{t('Done')}</button>
         <button type="button" onClick={() => nav(-1)} className="btn-secondary">{t('Cancel')}</button>
       </div>
     </form>

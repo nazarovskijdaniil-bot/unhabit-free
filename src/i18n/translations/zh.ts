@@ -79,6 +79,7 @@ const zh: Partial<Dict> = {
   "Today": "今天", "Now": "现在", "Done": "完成", "Time": "时间",
   "Hours": "小时", "Minutes": "分钟",
   "Previous month": "上个月", "Next month": "下个月",
+  "Custom color": "自定义颜色",
 };
 
 export default zh;

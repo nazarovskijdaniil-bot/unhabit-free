@@ -79,6 +79,7 @@ const ru: Partial<Dict> = {
   "Today": "Сегодня", "Now": "Сейчас", "Done": "Готово", "Time": "Время",
   "Hours": "Часы", "Minutes": "Минуты",
   "Previous month": "Предыдущий месяц", "Next month": "Следующий месяц",
+  "Custom color": "Свой цвет",
 };
 
 export default ru;

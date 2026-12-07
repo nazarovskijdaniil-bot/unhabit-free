@@ -79,6 +79,7 @@ const ro: Partial<Dict> = {
   "Today": "Astăzi", "Now": "Acum", "Done": "Gata", "Time": "Ora",
   "Hours": "Ore", "Minutes": "Minute",
   "Previous month": "Luna anterioară", "Next month": "Luna următoare",
+  "Custom color": "Culoare personalizată",
 };
 
 export default ro;

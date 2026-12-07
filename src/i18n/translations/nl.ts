@@ -79,6 +79,7 @@ const nl: Partial<Dict> = {
   "Today": "Vandaag", "Now": "Nu", "Done": "Klaar", "Time": "Tijd",
   "Hours": "Uren", "Minutes": "Minuten",
   "Previous month": "Vorige maand", "Next month": "Volgende maand",
+  "Custom color": "Aangepaste kleur",
 };
 
 export default nl;

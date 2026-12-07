@@ -35,7 +35,7 @@ export function Stats() {
   return (
     <div className="space-y-6">
       <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('Statistics')}</h1>
-      <select value={habit?.id ?? ''} onChange={(e) => setSelected(e.target.value)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none focus:border-brand-400">
+      <select value={habit?.id ?? ''} onChange={(e) => setSelected(e.target.value)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none">
         {habits.map((h) => <option key={h.id} value={h.id}>{habitSymbol(h)} {h.name}</option>)}
       </select>
 

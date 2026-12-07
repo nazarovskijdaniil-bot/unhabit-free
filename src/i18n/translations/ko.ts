@@ -79,6 +79,7 @@ const ko: Partial<Dict> = {
   "Today": "오늘", "Now": "지금", "Done": "완료", "Time": "시간",
   "Hours": "시", "Minutes": "분",
   "Previous month": "이전 달", "Next month": "다음 달",
+  "Custom color": "사용자 지정 색상",
 };
 
 export default ko;

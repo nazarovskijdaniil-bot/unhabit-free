@@ -134,9 +134,26 @@ button, a, input, select, textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
   outline: 2px solid var(--color-brand-400);
   outline-offset: 2px;
+}
+
+@layer utilities {
+  /* Soft green glow for form fields instead of a heavy focus ring. */
+  input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: rgba(163, 255, 18, 0.55);
+    box-shadow: 0 0 0 4px rgba(163, 255, 18, 0.12);
+  }
+  .dark input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]):focus,
+  .dark select:focus,
+  .dark textarea:focus {
+    border-color: rgba(163, 255, 18, 0.42);
+    box-shadow: 0 0 0 4px rgba(163, 255, 18, 0.1);
+  }
 }
 
 /* Safe area for mobile */
@@ -212,7 +229,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     @apply rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/55;
   }
   .field {
-    @apply w-full px-3 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20;
+    @apply w-full px-3 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 text-sm outline-none transition;
   }
   .label {
     @apply block text-sm font-medium mb-1.5 text-slate-700 dark:text-slate-300;

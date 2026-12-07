@@ -79,6 +79,7 @@ const fa: Partial<Dict> = {
   "Today": "امروز", "Now": "اکنون", "Done": "انجام شد", "Time": "زمان",
   "Hours": "ساعت", "Minutes": "دقیقه",
   "Previous month": "ماه قبل", "Next month": "ماه بعد",
+  "Custom color": "رنگ سفارشی",
 };
 
 export default fa;

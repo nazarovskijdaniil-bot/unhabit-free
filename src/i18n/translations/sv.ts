@@ -79,6 +79,7 @@ const sv: Partial<Dict> = {
   "Today": "Idag", "Now": "Nu", "Done": "Klart", "Time": "Tid",
   "Hours": "Timmar", "Minutes": "Minuter",
   "Previous month": "Föregående månad", "Next month": "Nästa månad",
+  "Custom color": "Anpassad färg",
 };
 
 export default sv;
