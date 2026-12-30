@@ -1,9 +1,9 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
 import { Link } from 'react-router-dom';
-import { Search, Plus } from 'lucide-react';
+import { ArrowUpDown, Check, Plus, Search } from 'lucide-react';
 import { resolveColor } from '../utils/colors';
 import { formatDuration, formatCompact } from '../utils/format';
 import { HabitTimer } from '../components/HabitTimer';
@@ -18,6 +18,30 @@ export function Home() {
 
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<'order' | 'name' | 'streak'>('order');
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortRef = useRef<HTMLDivElement>(null);
+
+  const sortOptions = [
+    { value: 'order', label: t('Custom order') },
+    { value: 'name', label: t('Name') },
+    { value: 'streak', label: t('Streak') },
+  ] as const;
+
+  useEffect(() => {
+    if (!sortOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!sortRef.current?.contains(event.target as Node)) setSortOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSortOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [sortOpen]);
 
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -49,16 +73,62 @@ export function Home() {
           <Plus size={20} strokeWidth={2.6} />
         </Link>
       </div>
-      <div className="flex gap-2 flex-wrap">
-        <div className="relative flex-1 min-w-[200px]">
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1 min-w-0">
           <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input aria-label={t('Search habits')} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Search habits...')} className="w-full ps-9 pe-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none" />
         </div>
-        <select aria-label={t('Sort habits')} value={sort} onChange={(e) => setSort(e.target.value as any)} className="px-3 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 text-sm outline-none">
-          <option value="order">{t('Custom order')}</option>
-          <option value="name">{t('Name')}</option>
-          <option value="streak">{t('Streak')}</option>
-        </select>
+        <div ref={sortRef} className="relative shrink-0">
+          <button
+            type="button"
+            aria-label={t('Sort habits')}
+            aria-haspopup="menu"
+            aria-expanded={sortOpen}
+            title={`${t('Sort habits')}: ${sortOptions.find((option) => option.value === sort)?.label}`}
+            onClick={() => setSortOpen((open) => !open)}
+            className={`relative inline-flex h-[42px] w-[42px] items-center justify-center rounded-2xl border text-slate-600 transition dark:text-slate-300 ${
+              sortOpen
+                ? 'border-brand-400/60 bg-brand-400/10 text-brand-800 dark:text-brand-300'
+                : 'border-slate-200/80 bg-white/80 hover:bg-white dark:border-slate-800/80 dark:bg-slate-900/70 dark:hover:bg-slate-900'
+            }`}
+          >
+            <ArrowUpDown size={18} />
+            {sort !== 'order' && (
+              <span className="absolute end-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand-500" />
+            )}
+          </button>
+          {sortOpen && (
+            <div
+              role="menu"
+              aria-label={t('Sort habits')}
+              className="absolute end-0 top-full z-30 mt-2 min-w-[11rem] rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/95"
+            >
+              {sortOptions.map((option) => {
+                const selected = option.value === sort;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={selected}
+                    onClick={() => {
+                      setSort(option.value);
+                      setSortOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start text-sm transition ${
+                      selected
+                        ? 'bg-brand-400/15 font-semibold text-brand-800 dark:text-brand-300'
+                        : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
+                    }`}
+                  >
+                    {option.label}
+                    {selected && <Check size={15} className="shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {filtered.length === 0 && (
