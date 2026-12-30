@@ -66,8 +66,8 @@ export function habitSymbol(habit: { symbol?: string; icon?: HabitIcon; name: st
 /** Pick a font size that keeps multi-character symbols inside the icon tile. */
 export function symbolTextClass(symbol: string, large = false): string {
   const length = symbolLength(symbol);
-  if (length <= 1) return large ? 'text-2xl' : 'text-xl';
-  if (length === 2) return large ? 'text-xl' : 'text-base';
-  if (length === 3) return large ? 'text-base' : 'text-sm';
-  return large ? 'text-sm' : 'text-xs';
+  if (length <= 1) return `glyph-shadow ${large ? 'text-2xl' : 'text-xl'}`;
+  if (length === 2) return `glyph-shadow ${large ? 'text-xl' : 'text-base'}`;
+  if (length === 3) return `glyph-shadow ${large ? 'text-base' : 'text-sm'}`;
+  return `glyph-shadow ${large ? 'text-sm' : 'text-xs'}`;
 }

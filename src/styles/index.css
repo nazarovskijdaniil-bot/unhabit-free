@@ -98,6 +98,14 @@ img {
   }
 }
 
+/* Horizontal chip rows without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (display-mode: standalone) {
   html, body {
     touch-action: pan-x pan-y;
@@ -117,6 +125,11 @@ h1, h2, h3, h4 {
 .font-brand {
   font-family: var(--font-brand);
   letter-spacing: -0.035em;
+}
+
+/* Soft shadow behind an emoji or letters on a colored habit tile. */
+.glyph-shadow {
+  filter: drop-shadow(0 1px 2px rgba(7, 12, 8, 0.32));
 }
 
 ::selection {
