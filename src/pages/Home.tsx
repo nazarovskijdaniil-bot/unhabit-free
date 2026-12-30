@@ -3,7 +3,7 @@ import { useDexieQuery } from '../hooks/useDexieQuery';
 import { useI18n } from '../hooks/useI18n';
 import { db } from '../database/db';
 import { Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search, Plus } from 'lucide-react';
 import { resolveColor } from '../utils/colors';
 import { formatDuration, formatCompact } from '../utils/format';
 import { HabitTimer } from '../components/HabitTimer';
@@ -40,6 +40,14 @@ export function Home() {
           <h1 className="font-brand text-2xl font-semibold tracking-tight">{t('My Habits')}</h1>
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-brand-100/70 dark:bg-brand-400/10 text-brand-800 dark:text-brand-300">{active.length}</span>
         </div>
+        <Link
+          to="/new"
+          aria-label={t('New Habit')}
+          title={t('New Habit')}
+          className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-400 text-slate-950 shadow-[0_12px_28px_-14px_rgba(163,255,18,0.9)] ring-1 ring-brand-500/25 transition hover:bg-brand-300 active:scale-95"
+        >
+          <Plus size={20} strokeWidth={2.6} />
+        </Link>
       </div>
       <div className="flex gap-2 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
