@@ -129,7 +129,7 @@ h1, h2, h3, h4 {
 
 /* Soft shadow behind an emoji or letters on a colored habit tile. */
 .glyph-shadow {
-  filter: drop-shadow(0 1px 2px rgba(7, 12, 8, 0.32));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
 
 ::selection {
@@ -174,9 +174,10 @@ button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
 
 /* Safe area for mobile */
 .safe-top { padding-top: env(safe-area-inset-top); }
-/* Bottom nav keeps tabs clear of the system gesture area without a tall empty strip. */
-.bottom-nav-inset { padding-bottom: max(env(safe-area-inset-bottom) - 1rem, 0px); }
-.bottom-nav-offset { padding-bottom: calc(4.25rem + max(env(safe-area-inset-bottom) - 1rem, 0px)); }
+/* Bottom nav hugs the screen edge; the system inset is capped so a large
+   phone safe-area never turns into a big empty "chin". */
+.bottom-nav-inset { padding-bottom: min(0.75rem, env(safe-area-inset-bottom)); }
+.bottom-nav-offset { padding-bottom: calc(4.25rem + min(0.75rem, env(safe-area-inset-bottom))); }
 @media (min-width: 1024px) {
   .bottom-nav-offset { padding-bottom: 1.5rem; }
 }
