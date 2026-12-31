@@ -11,7 +11,6 @@ No backend, no account, no tracking. All data lives on your device in IndexedDB.
 - **Live timer** computed from the stored start timestamp (not accumulated by `setInterval`), so it stays correct after reloads, backgrounding and timezone changes.
 - **Future start dates** show “Has not yet started”.
 - **Relapses**: date/time (including backdating), reason, mood and comment. The previous streak duration is saved, records are detected, attempts increase and a new streak starts — history is never deleted.
-- **History** with filters (relapses / notes / records / starts), per-habit filtering and sorting.
 - **Notes** per habit with mood, date, edit and delete. Notes are also written to the event timeline.
 - **Goals & achievements**: automatic milestones 1, 3, 7, 14, 30, 60, 90, 180, 365, 730 and 1825 days plus a custom goal. Achievements are awarded only once and announced with a toast.
 - **Statistics**: current streak, best streak, average attempt, relapse count, total sober time, successful days, achieved goals and charts (streak duration per relapse, relapses per month).
@@ -123,7 +122,7 @@ A preview shows how many habits, events and notes will be imported.
 src/
   app/            App shell + routes
   components/     Layout, ProgressRing, ErrorBoundary
-  pages/          Home, HabitDetail, Create/Edit, AddNote, History, Archive, Stats, Settings
+  pages/          Home, HabitDetail, Create/Edit, AddNote, Archive, Stats, Settings
   features/       Feature-level UI (reserved)
   hooks/          useTheme, useDexieQuery, useInstallPrompt, useI18n
   i18n/           languages.ts, types.ts, translations/<language>.ts (24 files)
@@ -167,7 +166,7 @@ Migrations are versioned (`v1` → `v2`) and non-destructive.
 - transfer merge de-duplication, replace + automatic backup, corrupted code rejection, encrypted round-trip
 - i18n coverage: a dictionary exists for every language, core keys are translated, non-English dictionaries are populated
 
-The UI was also checked manually: create → reload → timer continues; relapse (including backdated); notes; archive/restore; history filters; stats; theme switching; export/import merge and replace; service-worker offline reload with data intact.
+The UI was also checked manually: create → reload → timer continues; relapse (including backdated); notes; archive/restore; stats; theme switching; export/import merge and replace; service-worker offline reload with data intact.
 
 ## Report
 

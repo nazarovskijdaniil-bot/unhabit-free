@@ -11,7 +11,6 @@ import { EditHabit } from '../pages/EditHabit';
 import { HabitDetail } from '../pages/HabitDetail';
 import { AddNote } from '../pages/AddNote';
 import { Archive } from '../pages/Archive';
-import { History } from '../pages/History';
 import { Stats } from '../pages/Stats';
 import { Settings } from '../pages/Settings';
 import { Sos } from '../pages/Sos';
@@ -81,7 +80,6 @@ export default function App() {
             <Route path="habit/:id/edit" element={<EditHabit />} />
             <Route path="habit/:id/note" element={<AddNote />} />
             <Route path="archive" element={<Archive />} />
-            <Route path="history" element={<History />} />
             <Route path="stats" element={<Stats />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,22 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Home, BarChart3, Settings, Archive, Plus, History as HistoryIcon, HeartPulse } from 'lucide-react';
+import { Home, BarChart3, Settings, Archive, Plus, HeartPulse } from 'lucide-react';
 import { useI18n } from '../hooks/useI18n';
 import { InstallPromptModal } from './InstallPromptModal';
 
-const desktopItems = [
+const navItems = [
   { to: '/', icon: Home, label: 'Home' },
   { to: '/sos', icon: HeartPulse, label: 'SOS' },
-  { to: '/history', icon: HistoryIcon, label: 'History' },
-  { to: '/stats', icon: BarChart3, label: 'Stats' },
-  { to: '/archive', icon: Archive, label: 'Archive' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
-];
-
-const mobileItems = [
-  { to: '/', icon: Home, label: 'Home' },
-  { to: '/sos', icon: HeartPulse, label: 'SOS' },
-  { to: '/history', icon: HistoryIcon, label: 'History' },
   { to: '/stats', icon: BarChart3, label: 'Stats' },
   { to: '/archive', icon: Archive, label: 'Archive' },
   { to: '/settings', icon: Settings, label: 'Settings' },
@@ -44,7 +34,7 @@ export function Layout() {
         </div>
         <div className="mx-5 h-px bg-slate-200/70 dark:bg-slate-800/70" />
         <nav className="flex-1 px-3 py-4 space-y-1">
-          {desktopItems.map((n) => (
+          {navItems.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
@@ -76,15 +66,15 @@ export function Layout() {
         )}
       </aside>
 
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/92 dark:bg-slate-950/92 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 safe-bottom">
-        <div className="flex justify-around items-center h-16 px-1">
-          {mobileItems.map((n) => (
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/92 dark:bg-slate-950/92 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 bottom-nav-inset">
+        <div className="flex justify-around items-center h-14 px-1">
+          {navItems.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               end={n.to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 text-[10px] sm:text-[11px] font-medium transition-colors ${isActive ? 'text-brand-700 dark:text-brand-300' : 'text-slate-500'}`
+                `flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium transition-colors ${isActive ? 'text-brand-700 dark:text-brand-300' : 'text-slate-500'}`
               }
             >
               {({ isActive }) => (
@@ -101,7 +91,7 @@ export function Layout() {
 
       <main
         ref={scrollRef}
-        className="app-scroll h-full overflow-y-auto overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))] lg:ms-60 lg:pb-6"
+        className="app-scroll h-full overflow-y-auto overflow-x-hidden bottom-nav-offset lg:ms-60"
       >
         <div key={location.pathname} className="page-enter max-w-5xl mx-auto px-4 pt-6 lg:px-8">
           <Outlet />

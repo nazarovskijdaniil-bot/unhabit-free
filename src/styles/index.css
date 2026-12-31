@@ -173,8 +173,13 @@ button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
 }
 
 /* Safe area for mobile */
-.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .safe-top { padding-top: env(safe-area-inset-top); }
+/* Bottom nav keeps tabs clear of the system gesture area without a tall empty strip. */
+.bottom-nav-inset { padding-bottom: max(env(safe-area-inset-bottom) - 1rem, 0px); }
+.bottom-nav-offset { padding-bottom: calc(4.25rem + max(env(safe-area-inset-bottom) - 1rem, 0px)); }
+@media (min-width: 1024px) {
+  .bottom-nav-offset { padding-bottom: 1.5rem; }
+}
 
 /* Subtle ambient background used by the app shell */
 .app-ambient {
