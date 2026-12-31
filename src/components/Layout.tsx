@@ -66,7 +66,7 @@ export function Layout() {
         )}
       </aside>
 
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/92 dark:bg-slate-950/92 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 bottom-nav-inset">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/92 dark:bg-slate-950/92 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80">
         <div className="flex justify-around items-center h-14 px-1">
           {navItems.map((n) => (
             <NavLink

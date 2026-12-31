@@ -174,10 +174,9 @@ button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
 
 /* Safe area for mobile */
 .safe-top { padding-top: env(safe-area-inset-top); }
-/* Bottom nav hugs the screen edge; the system inset is capped so a large
-   phone safe-area never turns into a big empty "chin". */
-.bottom-nav-inset { padding-bottom: min(0.75rem, env(safe-area-inset-bottom)); }
-.bottom-nav-offset { padding-bottom: calc(4.25rem + min(0.75rem, env(safe-area-inset-bottom))); }
+/* Bottom nav sits flush against the bottom edge on every phone; the system
+   safe-area inset is intentionally ignored so it never creates a "chin". */
+.bottom-nav-offset { padding-bottom: 4.25rem; }
 @media (min-width: 1024px) {
   .bottom-nav-offset { padding-bottom: 1.5rem; }
 }
